@@ -14,9 +14,6 @@ dependencies = [
 test = ["pytest==9.1.1", "pytest-asyncio==1.4.0", "pytest-cov==7.1.0", "httpx2==2.13.0", "locust==2.46.5", "aiosqlite==0.22.1"]
 lint = ["pylint==4.0.8", "mypy==2.3.1", "ruff==0.16.8", "black==26.5.1", "radon==6.0.1", "isort==9.0.1"]
 dev = [{include-group = "test"}, {include-group = "lint"}, "pre-commit>=4.6.2"]
-codegen = [
-    "fastapi-code-generator",
-]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
