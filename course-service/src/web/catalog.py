@@ -2,8 +2,9 @@ from uuid import UUID
 
 from fastapi import APIRouter, Response
 
+from src.application.idempotency import once
 from src.web import schemas as model
-from src.web.dependencies import CatalogDep, Key, PageDep, once
+from src.web.dependencies import CatalogDep, Key, PageDep
 
 router = APIRouter(prefix="/api/v1", tags=["Catalog"])
 

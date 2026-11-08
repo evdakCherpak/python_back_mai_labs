@@ -2,8 +2,9 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Request
 
+from src.application.idempotency import once
 from src.web import schemas as model
-from src.web.dependencies import AttemptsDep, Key, PageDep, once
+from src.web.dependencies import AttemptsDep, Key, PageDep
 from src.web.security import actor
 
 router = APIRouter(prefix="/api/v1", tags=["Submissions"])

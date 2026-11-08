@@ -1,4 +1,3 @@
-from collections.abc import Awaitable, Callable
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -6,7 +5,7 @@ from fastapi import Depends, Header, Query, Request
 
 from src.application.catalog import Catalog
 from src.application.submissions import Submissions
-from src.domain.policies import Actor, require
+from src.domain.policies import Actor
 from src.web.security import actor
 
 
@@ -22,29 +21,6 @@ def submissions(service: Catalog = Depends(catalog)) -> Submissions:
 CatalogDep = Annotated[Catalog, Depends(catalog)]
 AttemptsDep = Annotated[Submissions, Depends(submissions)]
 Key = Annotated[UUID, Header(alias="Idempotency-Key")]
-
-
-async def once(
-    service: Catalog, key: UUID, operation: str, values: dict, execute: Callable[[], Awaitable]
-) -> object:
-    identifier = f"{service.actor.id}:{key}"
-    repo = service.repo
-    previous = await repo.find("requests", id=identifier)
-    if previous:
-        saved = previous[0]
-        require(
-            saved["operation"] == operation and saved["payload"] == values,
-            409,
-            "IDEMPOTENCY_CONFLICT",
-            "Idempotency key already used",
-        )
-        return saved["response"]
-    result = await execute()
-    await repo.save(
-        "requests",
-        {"id": identifier, "operation": operation, "payload": values, "response": result},
-    )
-    return result
 
 
 class Pagination:
