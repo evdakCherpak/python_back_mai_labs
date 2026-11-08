@@ -1,6 +1,8 @@
 from src.application.catalog import Catalog
+from src.application.checks import schedule_check
+from src.application.deadlines import resolve
 from src.application.records import change, fetch, record
-from src.domain.policies import local_day, outcome, require
+from src.domain.policies import local_day, require
 
 
 class Submissions:
@@ -57,21 +59,14 @@ class Submissions:
             },
             self.now,
         )
-        from src.application.checks import schedule_check
-
         return await schedule_check(self.repo, attempt, self.now, 1)
 
     async def selection(self, assignment_id: str, student_id: str) -> dict:
         assignment = await self.catalog.assignment(assignment_id)
         self.actor.authorize(self.actor.role != "student" or student_id == self.actor.id)
-        filters = {"assignment_id": assignment_id, "student_id": student_id}
-        choices = await self.repo.find("selections", **filters)
-        attempts = await self.repo.find("submissions", **filters)
-        return outcome(
-            attempts,
-            choices[0]["submission_id"] if choices else None,
-            local_day(self.now) > assignment["date_end"],
-        )
+        enrolled = await self.repo.find("enrollments", course_id=assignment["course_id"], student_id=student_id)
+        require(bool(enrolled), 404, "NOT_ENROLLED", "Enrollment not found")
+        return await resolve(self.repo, assignment, student_id, self.now)
 
     async def choose(self, assignment_id: str, submission_id: str) -> dict:
         self.actor.authorize(self.actor.role == "student")
