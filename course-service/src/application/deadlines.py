@@ -1,3 +1,4 @@
+from collections import defaultdict
 from datetime import datetime
 
 from src.application.ports import Repository, UnitOfWork
@@ -21,17 +22,25 @@ async def resolve(repo: Repository, assignment: dict, student_id: str, now: date
 
 async def finalize_due(database: UnitOfWork, now: datetime) -> int:
     async with database.transaction() as repo:
-        assignments = await repo.find("assignments")
-        enrollments = await repo.find("enrollments")
-        existing = {(row["assignment_id"], row["student_id"]) for row in await repo.find("outcomes")}
+        due = [a for a in await repo.find("assignments") if a["date_end"] < local_day(now)]
+        if not due:
+            return 0
+        enrolled = defaultdict(list)
+        for row in await repo.find("enrollments"):
+            enrolled[row["course_id"]].append(row["student_id"])
+        existing = {(r["assignment_id"], r["student_id"]) for r in await repo.find("outcomes")}
+        choices = {(r["assignment_id"], r["student_id"]): r["submission_id"] for r in await repo.find("selections")}
+        attempts = defaultdict(list)
+        for row in await repo.find("submissions"):
+            attempts[row["assignment_id"], row["student_id"]].append(row)
         finalized = 0
-        for assignment in assignments:
-            if assignment["date_end"] >= local_day(now):
-                continue
-            for enrollment in enrollments:
-                student = enrollment["student_id"]
-                if enrollment["course_id"] != assignment["course_id"] or (assignment["id"], student) in existing:
+        for assignment in due:
+            for student in enrolled[assignment["course_id"]]:
+                key = (assignment["id"], student)
+                if key in existing:
                     continue
-                result = await resolve(repo, assignment, student, now)
-                finalized += result["status"] != "PENDING"
+                result = outcome(attempts[key], choices.get(key), True)
+                if result["status"] != "PENDING":
+                    await repo.save("outcomes", record({**result, "assignment_id": key[0], "student_id": student}, now))
+                    finalized += 1
         return finalized
