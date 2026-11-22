@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     webhook_skew: int = Field(default=300, gt=0)
     max_check_runs: int = Field(default=3, ge=1)
     artifacts_url: str = "http://localhost:9000"
+    deadline_interval: float = Field(default=30, gt=0)
     timeout: float = Field(default=3, gt=0)
     retries: int = Field(default=2, ge=0)
     concurrency: int = Field(default=8, ge=1)

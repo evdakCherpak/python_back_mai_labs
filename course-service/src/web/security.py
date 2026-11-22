@@ -1,3 +1,4 @@
+from typing import Annotated
 from uuid import UUID
 
 import jwt
@@ -10,7 +11,7 @@ bearer = HTTPBearer(auto_error=False)
 
 
 def actor(
-    request: Request, credentials: HTTPAuthorizationCredentials | None = Depends(bearer)
+    request: Request, credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]
 ) -> Actor:
     config = request.app.state.config
     key = config.jwt_key.get_secret_value()
@@ -38,3 +39,6 @@ def actor(
         except (jwt.PyJWTError, ValueError, TypeError, AttributeError):
             pass
     raise ServiceError(401, "TOKEN_INVALID", "Valid bearer token required")
+
+
+Principal = Annotated[Actor, Depends(actor)]

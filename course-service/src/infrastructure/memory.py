@@ -24,7 +24,7 @@ class MemoryRepository:
 
 class MemoryDatabase:
     def __init__(self):
-        self.tables = defaultdict(dict)
+        self.tables: defaultdict[str, dict[str, dict]] = defaultdict(dict)
         self.lock = asyncio.Lock()
 
     @asynccontextmanager

@@ -2,12 +2,13 @@ from __future__ import annotations
 
 from datetime import date
 from enum import Enum
+from typing import Annotated
 from uuid import UUID
 
-from pydantic import AnyUrl, AwareDatetime, BaseModel, ConfigDict, confloat, conint, constr
+from pydantic import AnyUrl, AwareDatetime, BaseModel, ConfigDict, Field
 
 
-class Status(Enum):
+class CourseStatus(Enum):
     DRAFT = "DRAFT"
     ACTIVE = "ACTIVE"
     CLOSED = "CLOSED"
@@ -17,20 +18,20 @@ class CourseCreate(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    title: constr(min_length=15, max_length=255)
-    description: constr(min_length=32, max_length=4096)
+    title: Annotated[str, Field(min_length=15, max_length=255)]
+    description: Annotated[str, Field(min_length=32, max_length=4096)]
     teacher_id: UUID
-    status: Status
+    status: CourseStatus
 
 
 class Course(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    title: constr(min_length=15, max_length=255)
-    description: constr(min_length=32, max_length=4096)
+    title: Annotated[str, Field(min_length=15, max_length=255)]
+    description: Annotated[str, Field(min_length=32, max_length=4096)]
     teacher_id: UUID
-    status: Status
+    status: CourseStatus
     id: UUID
     created_at: AwareDatetime
     updated_at: AwareDatetime
@@ -41,9 +42,9 @@ class AssignmentCreate(BaseModel):
         extra="forbid",
     )
     course_id: UUID
-    title: constr(min_length=1)
+    title: Annotated[str, Field(min_length=1)]
     description: str
-    attempts_limit: conint(ge=3, le=10)
+    attempts_limit: Annotated[int, Field(ge=3, le=10)]
     date_start: date
     date_end: date
     materials_url: AnyUrl
@@ -54,9 +55,9 @@ class Assignment(BaseModel):
         extra="forbid",
     )
     course_id: UUID
-    title: constr(min_length=1)
+    title: Annotated[str, Field(min_length=1)]
     description: str
-    attempts_limit: conint(ge=3, le=10)
+    attempts_limit: Annotated[int, Field(ge=3, le=10)]
     date_start: date
     date_end: date
     materials_url: AnyUrl
@@ -71,10 +72,10 @@ class SubmissionCreate(BaseModel):
     )
     assignment_id: UUID
     repository_url: AnyUrl
-    revision: constr(pattern=r"^[a-f0-9]{40}$")
+    revision: Annotated[str, Field(pattern=r"^[a-f0-9]{40}$")]
 
 
-class Status2(Enum):
+class SubmissionStatus(Enum):
     SUBMITTED = "SUBMITTED"
     PROCESSING = "PROCESSING"
     COMPLETED = "COMPLETED"
@@ -88,43 +89,37 @@ class Submission(BaseModel):
     )
     assignment_id: UUID
     repository_url: AnyUrl
-    revision: constr(pattern=r"^[a-f0-9]{40}$")
+    revision: Annotated[str, Field(pattern=r"^[a-f0-9]{40}$")]
     id: UUID
     created_at: AwareDatetime
     updated_at: AwareDatetime
     student_id: UUID
-    status: Status2
-
-
-class Status3(Enum):
-    DRAFT = "DRAFT"
-    ACTIVE = "ACTIVE"
-    CLOSED = "CLOSED"
+    status: SubmissionStatus
 
 
 class CoursePatch(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    title: constr(min_length=15, max_length=255) | None = None
-    description: constr(min_length=32, max_length=4096) | None = None
+    title: Annotated[str, Field(min_length=15, max_length=255)] | None = None
+    description: Annotated[str, Field(min_length=32, max_length=4096)] | None = None
     teacher_id: UUID | None = None
-    status: Status3 | None = None
+    status: CourseStatus | None = None
 
 
 class AssignmentPatch(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    title: constr(min_length=1) | None = None
+    title: Annotated[str, Field(min_length=1)] | None = None
     description: str | None = None
-    attempts_limit: conint(ge=3, le=10) | None = None
+    attempts_limit: Annotated[int, Field(ge=3, le=10)] | None = None
     date_start: date | None = None
     date_end: date | None = None
     materials_url: AnyUrl | None = None
 
 
-class Status4(Enum):
+class VerdictStatus(Enum):
     PASSED = "PASSED"
     FAILED = "FAILED"
 
@@ -133,21 +128,21 @@ class ReviewInput(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    mark: confloat(ge=0.0, le=100.0)
+    mark: Annotated[float, Field(ge=0.0, le=100.0)]
     feedback: str
-    status: Status4
+    status: VerdictStatus
 
 
 class ReviewPatch(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    mark: confloat(ge=0.0, le=100.0) | None = None
+    mark: Annotated[float, Field(ge=0.0, le=100.0)] | None = None
     feedback: str | None = None
-    status: Status4 | None = None
+    status: VerdictStatus | None = None
 
 
-class Type(Enum):
+class ReviewType(Enum):
     auto = "auto"
     manual = "manual"
 
@@ -156,12 +151,12 @@ class Review(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    mark: confloat(ge=0.0, le=100.0)
+    mark: Annotated[float, Field(ge=0.0, le=100.0)]
     feedback: str
-    status: Status4
+    status: VerdictStatus
     id: UUID
     submission_id: UUID
-    type: Type
+    type: ReviewType
     created_at: AwareDatetime
     updated_at: AwareDatetime
 
@@ -173,7 +168,7 @@ class SelectionInput(BaseModel):
     submission_id: UUID
 
 
-class Status7(Enum):
+class SelectionStatus(Enum):
     OPEN = "OPEN"
     SELECTED = "SELECTED"
     PENDING = "PENDING"
@@ -185,11 +180,11 @@ class Selection(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    status: Status7
+    status: SelectionStatus
     submission_id: UUID | None
 
 
-class Status8(Enum):
+class CheckStatus(Enum):
     PROCESSING = "PROCESSING"
     COMPLETED = "COMPLETED"
     FAILED = "FAILED"
@@ -207,8 +202,8 @@ class CheckEvent(BaseModel):
     event_id: UUID
     submission_id: UUID
     run_id: UUID
-    status: Status8
-    mark: confloat(ge=0.0, le=100.0) | None = None
+    status: CheckStatus
+    mark: Annotated[float, Field(ge=0.0, le=100.0)] | None = None
     feedback: str | None = None
     verdict: Verdict | None = None
 

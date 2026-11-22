@@ -64,7 +64,9 @@ class Submissions:
     async def selection(self, assignment_id: str, student_id: str) -> dict:
         assignment = await self.catalog.assignment(assignment_id)
         self.actor.authorize(self.actor.role != "student" or student_id == self.actor.id)
-        enrolled = await self.repo.find("enrollments", course_id=assignment["course_id"], student_id=student_id)
+        enrolled = await self.repo.find(
+            "enrollments", course_id=assignment["course_id"], student_id=student_id
+        )
         require(bool(enrolled), 404, "NOT_ENROLLED", "Enrollment not found")
         return await resolve(self.repo, assignment, student_id, self.now)
 

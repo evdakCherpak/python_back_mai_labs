@@ -5,21 +5,20 @@ from fastapi import Depends, Header, Query, Request
 
 from src.application.catalog import Catalog
 from src.application.submissions import Submissions
-from src.domain.policies import Actor
-from src.web.security import actor
+from src.web.security import Principal
 
 
-async def catalog(request: Request, principal: Actor = Depends(actor)):
+async def catalog(request: Request, principal: Principal):
     async with request.app.state.database.transaction() as repo:
         yield Catalog(repo, principal, request.app.state.clock())
 
 
-def submissions(service: Catalog = Depends(catalog)) -> Submissions:
+def submissions(service: Annotated[Catalog, Depends(catalog, scope="function")]) -> Submissions:
     return Submissions(service)
 
 
-CatalogDep = Annotated[Catalog, Depends(catalog)]
-AttemptsDep = Annotated[Submissions, Depends(submissions)]
+CatalogDep = Annotated[Catalog, Depends(catalog, scope="function")]
+AttemptsDep = Annotated[Submissions, Depends(submissions, scope="function")]
 Key = Annotated[UUID, Header(alias="Idempotency-Key")]
 
 
