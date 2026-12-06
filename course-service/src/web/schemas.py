@@ -5,7 +5,7 @@ from enum import Enum
 from typing import Annotated
 from uuid import UUID
 
-from pydantic import AnyUrl, AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AnyUrl, AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl
 
 
 class CourseStatus(Enum):
@@ -143,8 +143,8 @@ class ReviewPatch(BaseModel):
 
 
 class ReviewType(Enum):
-    auto = "auto"
-    manual = "manual"
+    AUTO = "auto"
+    MANUAL = "manual"
 
 
 class Review(BaseModel):
@@ -196,6 +196,7 @@ class Verdict(Enum):
 
 
 class CheckEvent(BaseModel):
+    artifact_urls: list[HttpUrl] | None = None
     model_config = ConfigDict(
         extra="forbid",
     )
@@ -253,5 +254,5 @@ class SubmissionList(BaseModel):
 
 
 class Sort(Enum):
-    created_at_asc = "created_at:asc"
-    created_at_desc = "created_at:desc"
+    CREATED_AT_ASC = "created_at:asc"
+    CREATED_AT_DESC = "created_at:desc"

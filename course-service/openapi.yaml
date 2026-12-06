@@ -96,6 +96,12 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+              example:
+                status: 401
+                code: TOKEN_INVALID
+                message: Valid bearer token required
+                path: /api/v1/courses
+                request_id: aab8733c-dace-462f-8b5e-722afafe2dbb
         '403':
           description: Request failed
           content:
@@ -132,6 +138,11 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CourseCreate'
+            example:
+              title: Introduction to backend
+              description: A practical course in backend engineering
+              teacher_id: 882fb231-1bfa-4263-a6d5-2dcffe464f65
+              status: DRAFT
   /api/v1/courses/{id}:
     get:
       operationId: getCourse
@@ -1518,6 +1529,9 @@ components:
           - PROCESSING
           - COMPLETED
           - FAILED
+        run_id:
+          type: string
+          format: uuid
       required:
       - assignment_id
       - repository_url
@@ -1527,6 +1541,7 @@ components:
       - updated_at
       - student_id
       - status
+      - run_id
       additionalProperties: false
     CoursePatch:
       type: object
@@ -1637,6 +1652,11 @@ components:
           enum:
           - PASSED
           - FAILED
+        artifact_urls:
+          type: array
+          items:
+            type: string
+            format: uri
       required:
       - event_id
       - submission_id

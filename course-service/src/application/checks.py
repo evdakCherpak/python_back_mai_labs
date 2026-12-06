@@ -36,7 +36,20 @@ async def accept_result(repo: Repository, event: dict, now: datetime, max_runs: 
     )
     state = event["status"]
     if attempt["run_id"] == run["id"] and run["status"] not in {"FAILED", "COMPLETED"}:
-        await change(repo, "runs", run, {"status": state}, now)
+        await change(
+            repo,
+            "runs",
+            run,
+            {
+                "status": state,
+                **(
+                    {"artifact_urls": event["artifact_urls"]}
+                    if state == "COMPLETED" and event.get("artifact_urls") is not None
+                    else {}
+                ),
+            },
+            now,
+        )
         await change(repo, "submissions", attempt, {"status": state}, now)
         if state == "COMPLETED":
             require(

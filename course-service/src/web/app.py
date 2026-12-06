@@ -13,7 +13,9 @@ from src.infrastructure.artifacts import Artifacts
 from src.infrastructure.deadline_worker import monitor
 from src.infrastructure.memory import MemoryDatabase
 from src.infrastructure.postgres.database import PostgresDatabase
+from src.infrastructure.signatures import HmacVerifier
 from src.web import catalog, submissions, webhook
+from src.web.contract import publish_contract
 from src.web.errors import install_errors
 
 
@@ -47,6 +49,7 @@ def create_app(
         logger.info("Stopping course service")
 
     app = FastAPI(title=config.title, lifespan=lifespan)
+    app.state.verifier = HmacVerifier(config.webhook_key.get_secret_value(), config.webhook_skew)
     app.state.config = config
     app.state.clock = clock
     database = (
@@ -63,4 +66,5 @@ def create_app(
     def service_info() -> ServiceInfo:
         return ServiceInfo()
 
+    publish_contract(app)
     return app

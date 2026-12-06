@@ -18,3 +18,7 @@ class ArtifactReader(Protocol):
 
 class Publisher(Protocol):
     async def publish(self, message: dict) -> None: ...
+
+
+class SignatureVerifier(Protocol):
+    def check(self, body: bytes, timestamp: int, signature: str) -> None: ...

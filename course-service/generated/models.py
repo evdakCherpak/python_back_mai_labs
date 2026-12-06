@@ -95,6 +95,7 @@ class Submission(BaseModel):
     updated_at: AwareDatetime
     student_id: UUID
     status: Status2
+    run_id: UUID
 
 
 class Status3(Enum):
@@ -212,6 +213,7 @@ class CheckEvent(BaseModel):
     mark: Optional[confloat(ge=0.0, le=100.0)] = None
     feedback: Optional[str] = None
     verdict: Optional[Verdict] = None
+    artifact_urls: Optional[List[AnyUrl]] = None
 
 
 class Error(BaseModel):

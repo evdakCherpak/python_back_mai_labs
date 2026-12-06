@@ -2,9 +2,8 @@ from uuid import UUID
 
 from fastapi import APIRouter, Request
 
-from src.application.catalog import Catalog
+from src.application.artifacts import artifact_links
 from src.application.idempotency import once
-from src.application.submissions import Submissions
 from src.web import schemas as model
 from src.web.dependencies import AttemptsDep, Key, PageDep
 from src.web.security import Principal
@@ -59,6 +58,4 @@ async def amend_grade(id: UUID, body: model.ReviewPatch, service: AttemptsDep):
 @router.get("/submissions/{id}/artifacts", response_model=list[str])
 async def artifacts(id: UUID, request: Request, principal: Principal):
     state = request.app.state
-    async with state.database.transaction() as repo:
-        await Submissions(Catalog(repo, principal, state.clock())).get(str(id))
-    return await state.artifacts.links(str(id))
+    return await artifact_links(state.database, state.artifacts, principal, state.clock(), str(id))

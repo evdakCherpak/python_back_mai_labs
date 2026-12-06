@@ -92,6 +92,11 @@ class Submissions:
         await change(self.repo, "selections", row, {"submission_id": submission_id}, self.now)
         return {"status": "SELECTED", "submission_id": submission_id}
 
+    async def reported_artifacts(self, id: str) -> list[str] | None:
+        attempt = await self.get(id)
+        run = await fetch(self.repo, "runs", attempt["run_id"])
+        return run.get("artifact_urls")
+
     async def reviews(self, id: str) -> list[dict]:
         await self.get(id)
         return sorted(await self.repo.find("reviews", submission_id=id), key=lambda r: r["type"])

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from datetime import date, datetime
 
 from sqlalchemy import (
@@ -72,6 +74,7 @@ class Submission(Entity):
 class CheckRun(Entity):
     __tablename__ = "runs"
     submission_id: Mapped[str] = mapped_column(ForeignKey("submissions.id"), index=True)
+    artifact_urls: Mapped[list[str] | None] = mapped_column(JSONB)
     sequence: Mapped[int]
     status: Mapped[str]
 
