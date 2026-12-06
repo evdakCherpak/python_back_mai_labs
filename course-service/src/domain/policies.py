@@ -38,9 +38,9 @@ def outcome(attempts: list[dict], selected: str | None, closed: bool) -> dict:
         status = "NOT_COMPLETED"
     elif any(a["status"] in {"PROCESSING", "SUBMITTED"} for a in attempts):
         status = "PENDING"
-    elif any(a["status"] == "FAILED" for a in attempts):
-        status = "REQUIRES_REVIEW"
-    else:
-        best = max(attempts, key=lambda a: (a["mark"], a["created_at"], a["number"]))
+    elif completed := [a for a in attempts if a["status"] == "COMPLETED"]:
+        best = max(completed, key=lambda a: (a["mark"], a["created_at"], a["number"]))
         status, winner = "SELECTED", best["id"]
+    else:
+        status = "REQUIRES_REVIEW"
     return {"status": status, "submission_id": winner}

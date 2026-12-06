@@ -26,6 +26,8 @@ def actor(
                 options={"require": ["sub", "exp", "iss", "aud"]},
             )
             roles = claims.get("realm_access", {}).get("roles", [])
+            if not isinstance(roles, list):
+                roles = []
             role = next(
                 (
                     role

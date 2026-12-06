@@ -38,7 +38,7 @@ def install_errors(app: FastAPI) -> None:
         return problem(request, error.status, error.code, str(error))
 
     @app.exception_handler(RequestValidationError)
-    async def validation(request: Request, error: RequestValidationError):
+    async def validation(request: Request, _error: RequestValidationError):
         return problem(request, 422, "INVALID_REQUEST", "Invalid request parameters")
 
     @app.exception_handler(HTTPException)

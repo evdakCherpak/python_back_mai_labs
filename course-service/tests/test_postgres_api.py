@@ -6,7 +6,8 @@ from fastapi.testclient import TestClient
 
 from src.core.config import Settings
 from src.web.app import create_app
-from tests.test_workflow import SECRET, test_selection_and_final_grade as run_workflow
+from tests.test_workflow import SECRET
+from tests.test_workflow import test_selection_and_final_grade as run_workflow
 
 
 @pytest.mark.parametrize("explicit", [True, False])

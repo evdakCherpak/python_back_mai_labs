@@ -104,13 +104,9 @@ class Catalog:
             "DATE_RANGE",
             "Invalid assignment dates",
         )
-        if id and await self.repo.find("submissions", assignment_id=id):
-            require(
-                not ({"date_start", "date_end", "attempts_limit"} & values.keys()),
-                409,
-                "ASSIGNMENT_IN_USE",
-                "Submission rules are locked after the first attempt",
-            )
+        if id and merged["date_end"] != row["date_end"]:
+            finalized = await self.repo.find("outcomes", assignment_id=id)
+            require(not finalized, 409, "OUTCOME_FINAL", "The assignment has finalized outcomes")
         return await change(self.repo, "assignments", row, values, self.now)
 
     async def delete_assignment(self, id: str):

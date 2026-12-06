@@ -29,7 +29,10 @@ async def finalize_due(database: UnitOfWork, now: datetime) -> int:
         for row in await repo.find("enrollments"):
             enrolled[row["course_id"]].append(row["student_id"])
         existing = {(r["assignment_id"], r["student_id"]) for r in await repo.find("outcomes")}
-        choices = {(r["assignment_id"], r["student_id"]): r["submission_id"] for r in await repo.find("selections")}
+        choices = {
+            (r["assignment_id"], r["student_id"]): r["submission_id"]
+            for r in await repo.find("selections")
+        }
         attempts = defaultdict(list)
         for row in await repo.find("submissions"):
             attempts[row["assignment_id"], row["student_id"]].append(row)
@@ -41,6 +44,9 @@ async def finalize_due(database: UnitOfWork, now: datetime) -> int:
                     continue
                 result = outcome(attempts[key], choices.get(key), True)
                 if result["status"] != "PENDING":
-                    await repo.save("outcomes", record({**result, "assignment_id": key[0], "student_id": student}, now))
+                    await repo.save(
+                        "outcomes",
+                        record({**result, "assignment_id": key[0], "student_id": student}, now),
+                    )
                     finalized += 1
         return finalized
