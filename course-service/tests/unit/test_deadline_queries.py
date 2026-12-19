@@ -8,9 +8,13 @@ from src.infrastructure.memory import MemoryDatabase
 async def test_finalizing_a_class_reads_each_collection_at_most_once():
     database = MemoryDatabase()
     async with database.transaction() as repo:
-        await repo.save("assignments", {"id": "assignment", "course_id": "course", "date_end": "2026-10-12"})
+        await repo.save(
+            "assignments", {"id": "assignment", "course_id": "course", "date_end": "2026-10-12"}
+        )
         for student in ("first", "second", "third"):
-            await repo.save("enrollments", {"id": student, "course_id": "course", "student_id": student})
+            await repo.save(
+                "enrollments", {"id": student, "course_id": "course", "student_id": student}
+            )
 
     reads = []
 

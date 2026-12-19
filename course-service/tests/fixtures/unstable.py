@@ -19,8 +19,14 @@ async def broken_body(delay: int):
 
 
 @app.get("/")
-async def unstable(status_code: int = 200, delay: int = 0, bet_on_fail: float = 0,
-                   broken_content: bool = False, broken_stream: bool = False, shutdown: bool = False):
+async def unstable(
+    status_code: int = 200,
+    delay: int = 0,
+    bet_on_fail: float = 0,
+    broken_content: bool = False,
+    broken_stream: bool = False,
+    shutdown: bool = False,
+):
     if delay:
         time.sleep(delay)
     if bet_on_fail and random.random() < bet_on_fail:

@@ -5,19 +5,19 @@ description = "Course administration and submission review"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-  "fastapi==0.141.1",
-  "uvicorn==0.53.0",
-  "pydantic==2.13.5",
-  "pydantic-settings==2.15.0",
-  "PyYAML==6.0.3",
-  "SQLAlchemy[asyncio]==2.0.54",
-  "alembic==1.20.0",
-  "psycopg[binary]>=3.3",
-  "httpx==0.28.1",
-  "PyJWT[crypto]>=2.10",
-  "taskiq>=0.13.0",
-  "taskiq-redis>=1.2.4",
-  "redis>=8.2.1",
+    "fastapi==0.141.1",
+    "uvicorn==0.53.0",
+    "pydantic==2.13.5",
+    "pydantic-settings==2.15.0",
+    "PyYAML==6.0.3",
+    "SQLAlchemy[asyncio]==2.0.54",
+    "alembic==1.20.0",
+    "psycopg[binary]>=3.3",
+    "httpx==0.28.1",
+    "PyJWT[crypto]>=2.10",
+    "taskiq>=0.13.0",
+    "taskiq-redis>=1.2.4",
+    "redis>=8.2.1",
 ]
 
 [dependency-groups]
@@ -30,6 +30,7 @@ test = [
     "aiosqlite==0.22.1",
     "testcontainers[postgres,redis]>=4.15.0",
 ]
+
 lint = [
     "pylint==4.0.8",
     "mypy==2.3.1",
@@ -39,7 +40,12 @@ lint = [
     "isort==9.0.1",
     "types-pyyaml>=6.0.12.20261217",
 ]
-dev = [{include-group = "test"}, {include-group = "lint"}, "pre-commit>=4.6.2"]
+
+dev = [
+    { include-group = "test" },
+    { include-group = "lint" },
+    "pre-commit>=4.6.2",
+]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

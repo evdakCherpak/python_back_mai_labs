@@ -1,17 +1,23 @@
 x-service: &service
   image: course-service/cherpak:20261219
-  networks: [backend]
-x-database-url: &database-url "postgresql+psycopg://course:${COURSE_DB_PASSWORD:?Set COURSE_DB_PASSWORD}@db:5432/course"
+  networks:
+    - backend
+
+x-database-url: &database-url >-
+  postgresql+psycopg://course:${COURSE_DB_PASSWORD:?Set COURSE_DB_PASSWORD}@db:5432/course
+
 x-background-env: &background-env
   COURSE_DATABASE_URL: *database-url
   COURSE_REDIS_URL: redis://redis:6379/0
   COURSE_DEADLINE_INTERVAL: ${COURSE_DEADLINE_INTERVAL:-60}
   COURSE_REDIS_PREFIX: ${COURSE_REDIS_PREFIX:-course}
+
 x-ready: &ready
   migrate:
     condition: service_completed_successfully
   redis:
     condition: service_healthy
+
 services:
   db:
     image: postgres:17-alpine
@@ -19,23 +25,31 @@ services:
       POSTGRES_DB: course
       POSTGRES_USER: course
       POSTGRES_PASSWORD: ${COURSE_DB_PASSWORD:?Set COURSE_DB_PASSWORD}
-    volumes: [database:/var/lib/postgresql/data]
-    networks: [backend]
+    volumes:
+      - database:/var/lib/postgresql/data
+    networks:
+      - backend
+
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "course", "-d", "course"]
       interval: 2s
       timeout: 3s
       retries: 30
+
   redis:
     image: redis:7-alpine
     command: ["redis-server", "--appendonly", "yes"]
-    volumes: [queue:/data]
-    networks: [backend]
+    volumes:
+      - queue:/data
+    networks:
+      - backend
+
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 2s
       timeout: 3s
       retries: 30
+
   migrate:
     <<: *service
     command: ["alembic", "upgrade", "head"]
@@ -44,37 +58,67 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
   course-service:
     <<: *service
     build: ./course-service
     depends_on: *ready
-    ports: ["127.0.0.1:${COURSE_PORT:-8000}:8000"]
+    ports:
+      - "127.0.0.1:${COURSE_PORT:-8000}:8000"
+
     environment:
       <<: *background-env
+
       COURSE_JWT_ALGORITHM: ${COURSE_JWT_ALGORITHM:-RS256}
       COURSE_JWT_KEY: ${COURSE_JWT_KEY:?Set COURSE_JWT_KEY}
       COURSE_WEBHOOK_KEY: ${COURSE_WEBHOOK_KEY:?Set COURSE_WEBHOOK_KEY}
       COURSE_JWT_ISSUER: ${COURSE_JWT_ISSUER:-course-labs}
       COURSE_JWT_AUDIENCE: ${COURSE_JWT_AUDIENCE:-course-service}
+
       COURSE_ARTIFACT_LIMIT: ${COURSE_ARTIFACT_LIMIT:-30}
       COURSE_ARTIFACTS_URL: ${COURSE_ARTIFACTS_URL:-http://host.docker.internal:9000}
+
     healthcheck:
-      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/service', timeout=2).close()"]
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+            from urllib.request import urlopen;
+            urlopen('http://127.0.0.1:8000/service', timeout=2).close()
       interval: 3s
       timeout: 3s
       retries: 20
+
   worker:
     <<: *service
     environment: *background-env
     depends_on: *ready
-    command: ["taskiq", "worker", "src.tasks:broker", "--workers", "1", "--ack-type", "when_executed"]
+
+    command:
+      - taskiq
+      - worker
+      - src.tasks:broker
+      - --workers
+      - "1"
+      - --ack-type
+      - when_executed
+
   scheduler:
     <<: *service
     environment: *background-env
     depends_on: *ready
-    command: ["taskiq", "scheduler", "src.tasks:scheduler", "--update-interval", "1"]
+
+    command:
+      - taskiq
+      - scheduler
+      - src.tasks:scheduler
+      - --update-interval
+      - "1"
+
 networks:
   backend: {}
+
 volumes:
   database: {}
   queue: {}

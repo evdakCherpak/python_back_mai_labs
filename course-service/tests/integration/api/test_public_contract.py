@@ -11,7 +11,10 @@ def test_published_contract_matches_the_checked_in_operations():
     contract = yaml.safe_load(Path("openapi.yaml").read_text())
     with TestClient(create_app(Settings(database_url="memory"))) as client:
         served = client.get("/openapi.json").json()
-        assert served["paths"]["/api/v1/submissions"]["post"]["responses"] == contract["paths"]["/api/v1/submissions"]["post"]["responses"]
+        assert (
+            served["paths"]["/api/v1/submissions"]["post"]["responses"]
+            == contract["paths"]["/api/v1/submissions"]["post"]["responses"]
+        )
         assert {k for k in served["paths"] if k.startswith("/api/v1")} == set(contract["paths"])
         assert "run_id" in contract["components"]["schemas"]["Submission"]["properties"]
 

@@ -19,5 +19,3 @@ async def test_taskiq_redelivery_without_external_services():
             assert result.return_value == expected
     finally:
         await broker.shutdown()
-
-

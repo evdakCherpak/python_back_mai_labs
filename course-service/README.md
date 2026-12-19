@@ -1,5 +1,33 @@
 # Course service
 
+## Make commands
+
+Run `make help` in `course-service/` or `make -C course-service help` from the repository root.
+For local development with Docker Compose v2 and OpenSSL, run the following once to generate local credentials and start the stack.
+
+```sh
+make init
+make up
+make ps
+```
+
+Open [Swagger UI](http://127.0.0.1:8000/docs). Use `make logs SERVICE=course-service` to follow the API and `make down` to stop the stack while keeping data. Run `make up` again after code changes.
+
+`make init` creates the root `.env` with a database password and separate HS256 JWT and webhook secrets for local development. It preserves an existing file. If you already supply Compose credentials, skip this step. For a host process, `make migrate` and `make run` use the separate `course-service/.env` and require locally reachable dependencies.
+
+With Python 3.13 and uv installed, run `make install`, then choose a check.
+
+| Command | Scope |
+|---|---|
+| `make unit PYTEST_ARGS="-q -k deadline"` | Filter unit tests without Docker |
+| `make test` | Unit and integration suites, using Docker for Testcontainers |
+| `make lint`, `make type-check` | Static checks |
+| `make format` | Apply isort and Black to `src/` |
+| `make check` | Static checks and both suites with the 75% coverage gate |
+| `make ci` | Full checks plus an isolated Compose E2E run |
+
+## Service overview
+
 See the [project setup](../README.md), [business rules and HTTP operations](docs/contract.md), [integration policies](docs/integrations.md), [database schema](docs/schema.svg) and [OpenAPI document](openapi.yaml).
 
 FastAPI loads the checked-in OpenAPI contract and verifies that its path and method inventory matches the registered endpoints. The application entry point is `src.main:app`. Application wiring lives in `src/bootstrap.py`, HTTP routes in `src/web/routers/` and settings in `src/config.py`.

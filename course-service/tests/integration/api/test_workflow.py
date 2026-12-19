@@ -23,14 +23,39 @@ def test_catalog_and_missing_attempt(scenario):
     assert request(client, "student", "GET", f"courses/{cid}").status_code == 200
     assert request(client, "student", "GET", "assignments").json()["data"][0]["id"] == aid
     assert request(client, "student", "GET", f"assignments/{aid}").status_code == 200
-    assert request(client, "professor", "GET", f"courses/{cid}/students").json() == [ROLES["student"]]
+    assert request(client, "professor", "GET", f"courses/{cid}/students").json() == [
+        ROLES["student"]
+    ]
     now[0] += timedelta(days=2)
-    assert request(client, "student", "GET", f"assignments/{aid}/students/{ROLES['student']}/selection").json()["status"] == "NOT_COMPLETED"
+    assert (
+        request(
+            client, "student", "GET", f"assignments/{aid}/students/{ROLES['student']}/selection"
+        ).json()["status"]
+        == "NOT_COMPLETED"
+    )
     assert submit(client, aid).status_code == 409
-    course = {"title": "Advanced backend design", "teacher_id": ROLES["professor"], "description": "A full semester of advanced backend design", "status": "ACTIVE"}
+    course = {
+        "title": "Advanced backend design",
+        "teacher_id": ROLES["professor"],
+        "description": "A full semester of advanced backend design",
+        "status": "ACTIVE",
+    }
     assert request(client, "admin", "PUT", f"courses/{cid}", course).status_code == 200
-    assert request(client, "professor", "PATCH", f"courses/{cid}", {"title": "Advanced backend testing"}).status_code == 200
-    assert request(client, "professor", "PATCH", f"assignments/{aid}", {"title": "Storage"}).status_code == 200
+    assert (
+        request(
+            client, "professor", "PATCH", f"courses/{cid}", {"title": "Advanced backend testing"}
+        ).status_code
+        == 200
+    )
+    assert (
+        request(
+            client, "professor", "PATCH", f"assignments/{aid}", {"title": "Storage"}
+        ).status_code
+        == 200
+    )
     assert request(client, "professor", "DELETE", f"assignments/{aid}").status_code == 204
-    assert request(client, "admin", "DELETE", f"courses/{cid}/students/{ROLES['student']}").status_code == 204
+    assert (
+        request(client, "admin", "DELETE", f"courses/{cid}/students/{ROLES['student']}").status_code
+        == 204
+    )
     assert request(client, "admin", "DELETE", f"courses/{cid}").status_code == 204

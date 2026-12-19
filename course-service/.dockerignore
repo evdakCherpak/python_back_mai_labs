@@ -1,10 +1,12 @@
 **
+
 !Dockerfile
 !pyproject.toml
 !uv.lock
 !alembic.ini
 !log-config.yaml
 !openapi.yaml
+
 !src/
 !src/**/*.py
 !src/**/

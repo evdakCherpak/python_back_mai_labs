@@ -1,34 +1,36 @@
 openapi: 3.0.3
+
 info:
   title: Course service
   version: 1.0.0
+
 paths:
   /api/v1/courses:
     get:
       operationId: listCourse
       parameters:
-      - name: limit
-        in: query
-        schema:
-          type: integer
-          minimum: 1
-          maximum: 100
-          default: 10
-      - name: offset
-        in: query
-        schema:
-          type: integer
-          minimum: 0
-          default: 0
-      - name: sort
-        in: query
-        schema:
-          type: string
-          enum:
-          - created_at:asc
-          - created_at:desc
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum:
+              - created_at:asc
+              - created_at:desc
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -72,17 +74,18 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
     post:
       operationId: createCourse
       parameters:
-      - name: Idempotency-Key
-        in: header
-        required: true
-        schema: &id001
-          type: string
-          format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: &id001
+            type: string
+            format: uuid
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '201':
           description: Success
@@ -143,16 +146,17 @@ paths:
               description: A practical course in backend engineering
               teacher_id: 882fb231-1bfa-4263-a6d5-2dcffe464f65
               status: DRAFT
+
   /api/v1/courses/{id}:
     get:
       operationId: getCourse
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -196,15 +200,16 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
     patch:
       operationId: updateCourse
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -254,15 +259,16 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CoursePatch'
+
     delete:
       operationId: deleteCourse
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '204':
           description: Success
@@ -302,15 +308,16 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
     put:
       operationId: replaceCourse
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -360,35 +367,36 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CourseCreate'
+
   /api/v1/assignments:
     get:
       operationId: listAssignment
       parameters:
-      - name: limit
-        in: query
-        schema:
-          type: integer
-          minimum: 1
-          maximum: 100
-          default: 10
-      - name: offset
-        in: query
-        schema:
-          type: integer
-          minimum: 0
-          default: 0
-      - name: sort
-        in: query
-        schema:
-          type: string
-          enum:
-          - created_at:asc
-          - created_at:desc
-      - name: course_id
-        in: query
-        schema: *id001
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum:
+              - created_at:asc
+              - created_at:desc
+        - name: course_id
+          in: query
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -432,15 +440,16 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
     post:
       operationId: createAssignment
       parameters:
-      - name: Idempotency-Key
-        in: header
-        required: true
-        schema: *id001
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '201':
           description: Success
@@ -490,16 +499,17 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/AssignmentCreate'
+
   /api/v1/assignments/{id}:
     get:
       operationId: getAssignment
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -543,15 +553,16 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
     patch:
       operationId: updateAssignment
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -601,15 +612,16 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/AssignmentPatch'
+
     delete:
       operationId: deleteAssignment
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '204':
           description: Success
@@ -649,35 +661,36 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
   /api/v1/submissions:
     get:
       operationId: listSubmission
       parameters:
-      - name: limit
-        in: query
-        schema:
-          type: integer
-          minimum: 1
-          maximum: 100
-          default: 10
-      - name: offset
-        in: query
-        schema:
-          type: integer
-          minimum: 0
-          default: 0
-      - name: sort
-        in: query
-        schema:
-          type: string
-          enum:
-          - created_at:asc
-          - created_at:desc
-      - name: assignment_id
-        in: query
-        schema: *id001
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum:
+              - created_at:asc
+              - created_at:desc
+        - name: assignment_id
+          in: query
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -721,15 +734,16 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
     post:
       operationId: createSubmission
       parameters:
-      - name: Idempotency-Key
-        in: header
-        required: true
-        schema: *id001
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '201':
           description: Success
@@ -779,16 +793,17 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/SubmissionCreate'
+
   /api/v1/submissions/{id}:
     get:
       operationId: getSubmission
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -832,16 +847,17 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
   /api/v1/courses/{id}/students:
     get:
       operationId: listStudents
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -886,24 +902,25 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
   /api/v1/courses/{id}/students/{student_id}:
     post:
       operationId: enrollStudent
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
-      - name: student_id
-        in: path
-        required: true
-        schema: *id001
-      - name: Idempotency-Key
-        in: header
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
+        - name: student_id
+          in: path
+          required: true
+          schema: *id001
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '201':
           description: Success
@@ -943,19 +960,20 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
     delete:
       operationId: removeStudent
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
-      - name: student_id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
+        - name: student_id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '204':
           description: Success
@@ -995,16 +1013,17 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
   /api/v1/assignments/{id}/my-selection:
     put:
       operationId: chooseSubmission
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -1054,20 +1073,21 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/SelectionInput'
+
   /api/v1/assignments/{id}/students/{student_id}/selection:
     get:
       operationId: getSelection
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
-      - name: student_id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
+        - name: student_id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -1111,20 +1131,21 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
   /api/v1/submissions/{id}/review:
     post:
       operationId: postReview
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
-      - name: Idempotency-Key
-        in: header
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '201':
           description: Success
@@ -1174,15 +1195,16 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ReviewInput'
+
     patch:
       operationId: patchReview
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -1232,15 +1254,16 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ReviewPatch'
+
     get:
       operationId: getReview
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: Success
@@ -1286,16 +1309,17 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
   /api/v1/submissions/{id}/artifacts:
     get:
       operationId: getArtifacts
       parameters:
-      - name: id
-        in: path
-        required: true
-        schema: *id001
+        - name: id
+          in: path
+          required: true
+          schema: *id001
       security:
-      - BearerAuth: []
+        - BearerAuth: []
       responses:
         '429':
           description: Rate limit exceeded
@@ -1353,19 +1377,20 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
+
   /api/v1/webhooks/checks:
     post:
       operationId: checkResult
       parameters:
-      - name: X-Signature
-        in: header
-        required: true
-        schema: &id002
-          type: string
-      - name: X-Timestamp
-        in: header
-        required: true
-        schema: *id002
+        - name: X-Signature
+          in: header
+          required: true
+          schema: &id002
+            type: string
+        - name: X-Timestamp
+          in: header
+          required: true
+          schema: *id002
       security: []
       responses:
         '204':
@@ -1412,6 +1437,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CheckEvent'
+
 components:
   schemas:
     CourseCreate:
@@ -1429,15 +1455,16 @@ components:
         status: &id005
           type: string
           enum:
-          - DRAFT
-          - ACTIVE
-          - CLOSED
+            - DRAFT
+            - ACTIVE
+            - CLOSED
       required:
-      - title
-      - description
-      - teacher_id
-      - status
+        - title
+        - description
+        - teacher_id
+        - status
       additionalProperties: false
+
     Course:
       type: object
       properties:
@@ -1451,14 +1478,15 @@ components:
           format: date-time
         updated_at: *id006
       required:
-      - title
-      - description
-      - teacher_id
-      - status
-      - id
-      - created_at
-      - updated_at
+        - title
+        - description
+        - teacher_id
+        - status
+        - id
+        - created_at
+        - updated_at
       additionalProperties: false
+
     AssignmentCreate:
       type: object
       properties:
@@ -1477,14 +1505,15 @@ components:
         date_end: *id007
         materials_url: *id008
       required:
-      - course_id
-      - title
-      - description
-      - attempts_limit
-      - date_start
-      - date_end
-      - materials_url
+        - course_id
+        - title
+        - description
+        - attempts_limit
+        - date_start
+        - date_end
+        - materials_url
       additionalProperties: false
+
     Assignment:
       type: object
       properties:
@@ -1499,17 +1528,18 @@ components:
         created_at: *id006
         updated_at: *id006
       required:
-      - course_id
-      - title
-      - description
-      - attempts_limit
-      - date_start
-      - date_end
-      - materials_url
-      - id
-      - created_at
-      - updated_at
+        - course_id
+        - title
+        - description
+        - attempts_limit
+        - date_start
+        - date_end
+        - materials_url
+        - id
+        - created_at
+        - updated_at
       additionalProperties: false
+
     SubmissionCreate:
       type: object
       properties:
@@ -1519,10 +1549,11 @@ components:
           type: string
           pattern: ^[a-f0-9]{40}$
       required:
-      - assignment_id
-      - repository_url
-      - revision
+        - assignment_id
+        - repository_url
+        - revision
       additionalProperties: false
+
     Submission:
       type: object
       properties:
@@ -1536,29 +1567,31 @@ components:
         status:
           type: string
           enum:
-          - SUBMITTED
-          - PROCESSING
-          - COMPLETED
-          - FAILED
+            - SUBMITTED
+            - PROCESSING
+            - COMPLETED
+            - FAILED
         run_id:
           type: string
           format: uuid
       required:
-      - assignment_id
-      - repository_url
-      - revision
-      - id
-      - created_at
-      - updated_at
-      - student_id
-      - status
-      - run_id
+        - assignment_id
+        - repository_url
+        - revision
+        - id
+        - created_at
+        - updated_at
+        - student_id
+        - status
+        - run_id
       additionalProperties: false
+
     CoursePatch:
       type: object
       properties: *id012
       required: []
       additionalProperties: false
+
     AssignmentPatch:
       type: object
       properties:
@@ -1570,6 +1603,7 @@ components:
         materials_url: *id008
       required: []
       additionalProperties: false
+
     ReviewInput:
       type: object
       properties: &id013
@@ -1581,18 +1615,20 @@ components:
         status: &id015
           type: string
           enum:
-          - PASSED
-          - FAILED
+            - PASSED
+            - FAILED
       required:
-      - mark
-      - feedback
-      - status
+        - mark
+        - feedback
+        - status
       additionalProperties: false
+
     ReviewPatch:
       type: object
       properties: *id013
       required: []
       additionalProperties: false
+
     Review:
       type: object
       properties:
@@ -1604,46 +1640,49 @@ components:
         type:
           type: string
           enum:
-          - auto
-          - manual
+            - auto
+            - manual
         created_at: *id006
         updated_at: *id006
       required:
-      - mark
-      - feedback
-      - status
-      - id
-      - submission_id
-      - type
-      - created_at
-      - updated_at
+        - mark
+        - feedback
+        - status
+        - id
+        - submission_id
+        - type
+        - created_at
+        - updated_at
       additionalProperties: false
+
     SelectionInput:
       type: object
       properties:
         submission_id: *id001
       required:
-      - submission_id
+        - submission_id
       additionalProperties: false
+
     Selection:
       type: object
       properties:
         status:
           type: string
           enum:
-          - OPEN
-          - SELECTED
-          - PENDING
-          - REQUIRES_REVIEW
-          - NOT_COMPLETED
+            - OPEN
+            - SELECTED
+            - PENDING
+            - REQUIRES_REVIEW
+            - NOT_COMPLETED
         submission_id:
           type: string
           format: uuid
           nullable: true
       required:
-      - status
-      - submission_id
+        - status
+        - submission_id
       additionalProperties: false
+
     CheckEvent:
       type: object
       properties:
@@ -1653,27 +1692,28 @@ components:
         status:
           type: string
           enum:
-          - PROCESSING
-          - COMPLETED
-          - FAILED
+            - PROCESSING
+            - COMPLETED
+            - FAILED
         mark: *id014
         feedback: *id002
         verdict:
           type: string
           enum:
-          - PASSED
-          - FAILED
+            - PASSED
+            - FAILED
         artifact_urls:
           type: array
           items:
             type: string
             format: uri
       required:
-      - event_id
-      - submission_id
-      - run_id
-      - status
+        - event_id
+        - submission_id
+        - run_id
+        - status
       additionalProperties: false
+
     Error:
       type: object
       properties:
@@ -1684,12 +1724,13 @@ components:
         path: *id002
         request_id: *id001
       required:
-      - code
-      - message
-      - status
-      - path
-      - request_id
+        - code
+        - message
+        - status
+        - path
+        - request_id
       additionalProperties: false
+
     Page:
       type: object
       properties:
@@ -1700,10 +1741,11 @@ components:
         total:
           type: integer
       required:
-      - limit
-      - offset
-      - total
+        - limit
+        - offset
+        - total
       additionalProperties: false
+
     CourseList:
       type: object
       properties:
@@ -1714,9 +1756,10 @@ components:
         pagination:
           $ref: '#/components/schemas/Page'
       required:
-      - data
-      - pagination
+        - data
+        - pagination
       additionalProperties: false
+
     AssignmentList:
       type: object
       properties:
@@ -1727,9 +1770,10 @@ components:
         pagination:
           $ref: '#/components/schemas/Page'
       required:
-      - data
-      - pagination
+        - data
+        - pagination
       additionalProperties: false
+
     SubmissionList:
       type: object
       properties:
@@ -1740,8 +1784,8 @@ components:
         pagination:
           $ref: '#/components/schemas/Page'
       required:
-      - data
-      - pagination
+        - data
+        - pagination
       additionalProperties: false
   securitySchemes:
     BearerAuth:

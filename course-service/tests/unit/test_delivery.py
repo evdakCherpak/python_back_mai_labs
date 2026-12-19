@@ -7,7 +7,10 @@ from src.infrastructure.memory import MemoryDatabase
 async def test_failed_delivery_can_be_retried_with_same_message_id():
     database = MemoryDatabase()
     async with database.transaction() as repo:
-        await repo.save("outbox", {"id": "message", "topic": "code-checks.command", "payload": {}, "sent": False})
+        await repo.save(
+            "outbox",
+            {"id": "message", "topic": "code-checks.command", "payload": {}, "sent": False},
+        )
 
     class Receiver:
         def __init__(self):

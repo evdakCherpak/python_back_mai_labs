@@ -20,8 +20,17 @@ def unstable_server():
         port = listener.getsockname()[1]
         listener.listen()
         process = subprocess.Popen(
-            [sys.executable, "-m", "uvicorn", "tests.fixtures.unstable:app", "--fd", str(listener.fileno())],
-            pass_fds=(listener.fileno(),), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "tests.fixtures.unstable:app",
+                "--fd",
+                str(listener.fileno()),
+            ],
+            pass_fds=(listener.fileno(),),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
             env={**os.environ, "PYTHONUNBUFFERED": "1"},
         )
     base = f"http://127.0.0.1:{port}"
@@ -45,12 +54,23 @@ def unstable_server():
             process.wait()
 
 
-@pytest.mark.parametrize("query", ["status_code=503", "delay=1", "broken_content=true",
-                                   "broken_stream=true", "bet_on_fail=1", "shutdown=true"])
+@pytest.mark.parametrize(
+    "query",
+    [
+        "status_code=503",
+        "delay=1",
+        "broken_content=true",
+        "broken_stream=true",
+        "bet_on_fail=1",
+        "shutdown=true",
+    ],
+)
 async def test_real_transport_failures_are_reported_as_unavailable(query):
     with unstable_server() as base:
+
         async def route_request(request):
             request.url = httpx.URL(f"{base}/?{query}")
+
         async with httpx.AsyncClient(event_hooks={"request": [route_request]}) as client:
             adapter = Artifacts(client, Settings(artifacts_url=base, timeout=0.25, retries=0))
             with pytest.raises(ServiceError) as error:

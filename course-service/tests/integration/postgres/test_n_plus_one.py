@@ -24,11 +24,28 @@ async def test_three_courses_load_assignments_in_two_queries(database_url):
         async with sessions() as session:
             now = datetime.now(UTC)
             for identifier in ids:
-                course = Course(id=identifier, title="Course for query experiment", description="Testing query counts in an isolated transaction",
-                                teacher_id=str(uuid4()), status="ACTIVE", created_at=now, updated_at=now)
-                course.assignments = [Assignment(id=str(uuid4()), title="Query counting", description="Load related data",
-                                      attempts_limit=3, date_start=now.date(), date_end=now.date(), materials_url="https://example.org",
-                                      created_at=now, updated_at=now)]
+                course = Course(
+                    id=identifier,
+                    title="Course for query experiment",
+                    description="Testing query counts in an isolated transaction",
+                    teacher_id=str(uuid4()),
+                    status="ACTIVE",
+                    created_at=now,
+                    updated_at=now,
+                )
+                course.assignments = [
+                    Assignment(
+                        id=str(uuid4()),
+                        title="Query counting",
+                        description="Load related data",
+                        attempts_limit=3,
+                        date_start=now.date(),
+                        date_end=now.date(),
+                        materials_url="https://example.org",
+                        created_at=now,
+                        updated_at=now,
+                    )
+                ]
                 session.add(course)
             await session.flush()
             session.expunge_all()

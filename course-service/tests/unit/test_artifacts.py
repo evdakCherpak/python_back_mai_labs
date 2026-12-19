@@ -19,7 +19,11 @@ async def test_bulkhead_bounds_concurrency_and_retries():
         fail = count == 1
         await asyncio.sleep(0.01)
         active -= 1
-        return httpx.Response(503) if fail else httpx.Response(200, json=["https://example.org/report"])
+        return (
+            httpx.Response(503)
+            if fail
+            else httpx.Response(200, json=["https://example.org/report"])
+        )
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(remote)) as client:
         reader = Artifacts(client, Settings(concurrency=2, retries=1))
