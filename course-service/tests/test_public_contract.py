@@ -3,8 +3,8 @@ from pathlib import Path
 import yaml
 from fastapi.testclient import TestClient
 
-from src.core.config import Settings
-from src.web.app import create_app
+from src.bootstrap import create_app
+from src.config import Settings
 
 
 def test_published_contract_matches_the_checked_in_operations():

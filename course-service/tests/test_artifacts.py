@@ -3,7 +3,7 @@ import asyncio
 import httpx
 import pytest
 
-from src.core.config import Settings
+from src.config import Settings
 from src.domain.policies import ServiceError
 from src.infrastructure.artifacts import Artifacts
 

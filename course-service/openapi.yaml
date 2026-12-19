@@ -1297,6 +1297,17 @@ paths:
       security:
       - BearerAuth: []
       responses:
+        '429':
+          description: Rate limit exceeded
+          headers:
+            Retry-After:
+              description: Seconds until the current window ends
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
         '200':
           description: Success
           content:

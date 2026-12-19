@@ -44,3 +44,9 @@ def outcome(attempts: list[dict], selected: str | None, closed: bool) -> dict:
     else:
         status = "REQUIRES_REVIEW"
     return {"status": status, "submission_id": winner}
+
+
+class RateLimitExceeded(ServiceError):
+    def __init__(self, retry_after: int):
+        super().__init__(429, "RATE_LIMIT_EXCEEDED", "Rate limit exceeded")
+        self.retry_after = retry_after

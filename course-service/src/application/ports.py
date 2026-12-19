@@ -1,3 +1,4 @@
+from abc import abstractmethod
 from contextlib import AbstractAsyncContextManager
 from typing import Protocol
 
@@ -9,6 +10,7 @@ class Repository(Protocol):
 
 
 class UnitOfWork(Protocol):
+    @abstractmethod
     def transaction(self) -> AbstractAsyncContextManager[Repository]: ...
 
 
@@ -22,3 +24,13 @@ class Publisher(Protocol):
 
 class SignatureVerifier(Protocol):
     def check(self, body: bytes, timestamp: int, signature: str) -> None: ...
+
+
+class ArtifactCache(Protocol):
+    async def get(self, submission: str, run: str, status: str) -> list[str] | None: ...
+    async def put(self, submission: str, run: str, status: str, links: list[str]) -> None: ...
+    async def invalidate(self, submission: str, run: str) -> None: ...
+
+
+class RateLimiter(Protocol):
+    async def check(self, user_id: str) -> None: ...

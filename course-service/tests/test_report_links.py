@@ -3,8 +3,8 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
-from src.core.config import Settings
-from src.web.app import create_app
+from src.bootstrap import create_app
+from src.config import Settings
 from tests.test_workflow import SECRET, event, request, setup_course, submit
 
 

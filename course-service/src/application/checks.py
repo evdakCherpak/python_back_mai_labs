@@ -19,13 +19,13 @@ async def schedule_check(repo: Repository, attempt: dict, now: datetime, sequenc
     return attempt
 
 
-async def accept_result(repo: Repository, event: dict, now: datetime, max_runs: int) -> None:
+async def accept_result(repo: Repository, event: dict, now: datetime, max_runs: int) -> bool:
     receipts = await repo.find("inbox", id=event["event_id"])
     if receipts:
         require(
             receipts[0]["payload"] == event, 409, "EVENT_CONFLICT", "Event identifier already used"
         )
-        return
+        return False
     attempt = await fetch(repo, "submissions", event["submission_id"])
     run = await fetch(repo, "runs", event["run_id"])
     require(
@@ -35,7 +35,8 @@ async def accept_result(repo: Repository, event: dict, now: datetime, max_runs: 
         "Check belongs to another submission",
     )
     state = event["status"]
-    if attempt["run_id"] == run["id"] and run["status"] not in {"FAILED", "COMPLETED"}:
+    applied = attempt["run_id"] == run["id"] and run["status"] not in {"FAILED", "COMPLETED"}
+    if applied:
         await change(
             repo,
             "runs",
@@ -75,3 +76,4 @@ async def accept_result(repo: Repository, event: dict, now: datetime, max_runs: 
         elif state == "FAILED" and run["sequence"] < max_runs:
             await schedule_check(repo, attempt, now, run["sequence"] + 1)
     await repo.save("inbox", {"id": event["event_id"], "payload": event})
+    return applied

@@ -4,7 +4,8 @@ from fastapi import APIRouter, Response
 
 from src.application.idempotency import once
 from src.web import schemas as model
-from src.web.dependencies import CatalogDep, Key, PageDep
+from src.web.dependencies import CatalogDep, Key
+from src.web.pagination import PageDep
 
 router = APIRouter(prefix="/api/v1", tags=["Catalog"])
 

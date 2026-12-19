@@ -5,7 +5,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-from src.domain.policies import ServiceError
+from src.domain.policies import RateLimitExceeded, ServiceError
 
 
 def install_errors(app: FastAPI) -> None:
@@ -35,7 +35,10 @@ def install_errors(app: FastAPI) -> None:
 
     @app.exception_handler(ServiceError)
     async def service_error(request: Request, error: ServiceError):
-        return problem(request, error.status, error.code, str(error))
+        response = problem(request, error.status, error.code, str(error))
+        if isinstance(error, RateLimitExceeded):
+            response.headers["Retry-After"] = str(error.retry_after)
+        return response
 
     @app.exception_handler(RequestValidationError)
     async def validation(request: Request, _error: RequestValidationError):

@@ -9,8 +9,8 @@ import jwt
 import pytest
 from fastapi.testclient import TestClient
 
-from src.core.config import Settings
-from src.web.app import create_app
+from src.bootstrap import create_app
+from src.config import Settings
 
 SECRET = "laboratory-test-secret-with-at-least-32-bytes"
 ROLES = {role: str(uuid4()) for role in ("admin", "professor", "student", "other")}

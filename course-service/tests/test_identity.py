@@ -6,8 +6,8 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
 
-from src.core.config import Settings
-from src.web.app import create_app
+from src.bootstrap import create_app
+from src.config import Settings
 
 
 def test_keycloak_realm_roles_use_the_configured_public_key():

@@ -1,7 +1,7 @@
 from alembic import context
 from sqlalchemy import create_engine, pool
 
-from src.core.config import settings
+from src.config import settings
 from src.infrastructure.postgres.models import Base
 
 url = settings().database_url

@@ -1,22 +1,22 @@
-import asyncio
 import logging
 from collections.abc import Callable
-from contextlib import asynccontextmanager, suppress
+from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 
 import httpx
 from fastapi import FastAPI
 from pydantic import BaseModel
+from redis.asyncio import Redis
 
-from src.core.config import Settings
+from src.config import Settings
 from src.infrastructure.artifacts import Artifacts
-from src.infrastructure.deadline_worker import monitor
 from src.infrastructure.memory import MemoryDatabase
 from src.infrastructure.postgres.database import PostgresDatabase
+from src.infrastructure.redis_artifacts import RedisArtifactCache, RedisRateLimiter
 from src.infrastructure.signatures import HmacVerifier
-from src.web import catalog, submissions, webhook
 from src.web.contract import publish_contract
 from src.web.errors import install_errors
+from src.web.routers import catalog, submissions, webhook
 
 
 class ServiceInfo(BaseModel):
@@ -32,18 +32,26 @@ def create_app(
         logger.info("Starting course service")
         async with httpx.AsyncClient() as client:
             app.state.artifacts = Artifacts(client, config)
-            task = (
-                asyncio.create_task(monitor(database, clock, config.deadline_interval))
-                if isinstance(database, PostgresDatabase)
+            redis = (
+                Redis.from_url(
+                    config.redis_url,
+                    socket_timeout=config.redis_timeout,
+                    socket_connect_timeout=config.redis_timeout,
+                )
+                if config.redis_url
                 else None
             )
+            app.state.cache = (
+                RedisArtifactCache(redis, config)
+                if redis is not None and config.artifact_cache_enabled
+                else None
+            )
+            app.state.limiter = RedisRateLimiter(redis, config) if redis is not None else None
             try:
                 yield
             finally:
-                if task:
-                    task.cancel()
-                    with suppress(asyncio.CancelledError):
-                        await task
+                if redis is not None:
+                    await redis.aclose()
                 if isinstance(database, PostgresDatabase):
                     await database.close()
         logger.info("Stopping course service")

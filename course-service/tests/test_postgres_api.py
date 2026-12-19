@@ -4,8 +4,8 @@ from datetime import UTC, datetime
 import pytest
 from fastapi.testclient import TestClient
 
-from src.core.config import Settings
-from src.web.app import create_app
+from src.bootstrap import create_app
+from src.config import Settings
 from tests.test_workflow import SECRET
 from tests.test_workflow import test_selection_and_final_grade as run_workflow
 

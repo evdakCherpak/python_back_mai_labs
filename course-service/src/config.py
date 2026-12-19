@@ -17,7 +17,16 @@ class Settings(BaseSettings):
     webhook_skew: int = Field(default=300, gt=0)
     max_check_runs: int = Field(default=3, ge=1)
     artifacts_url: str = "http://localhost:9000"
-    deadline_interval: float = Field(default=30, gt=0)
+    redis_url: str | None = None
+    redis_prefix: str = "course"
+    redis_timeout: float = Field(default=2, gt=0)
+    artifact_cache_enabled: bool = True
+    artifact_cache_ttl: int = Field(default=60, gt=0)
+    artifact_limit: int = Field(default=30, gt=0)
+    artifact_window: int = Field(default=60, gt=0)
+    deadline_interval: int = Field(default=60, ge=1)
+    deadline_retries: int = Field(default=3, ge=0)
+    deadline_retry_delay: int = Field(default=5, gt=0)
     timeout: float = Field(default=3, gt=0)
     retries: int = Field(default=2, ge=0)
     concurrency: int = Field(default=8, ge=1)

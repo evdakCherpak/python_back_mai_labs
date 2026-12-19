@@ -4,7 +4,7 @@ from time import monotonic
 import httpx
 from pydantic import HttpUrl, TypeAdapter, ValidationError
 
-from src.core.config import Settings
+from src.config import Settings
 from src.domain.policies import ServiceError
 
 

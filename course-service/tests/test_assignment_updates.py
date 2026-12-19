@@ -2,8 +2,8 @@ from datetime import UTC, datetime
 
 from fastapi.testclient import TestClient
 
-from src.core.config import Settings
-from src.web.app import create_app
+from src.bootstrap import create_app
+from src.config import Settings
 from tests.test_workflow import SECRET, request, setup_course, submit
 
 

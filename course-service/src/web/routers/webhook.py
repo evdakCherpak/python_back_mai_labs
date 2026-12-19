@@ -20,7 +20,9 @@ async def checks(
     verifier: SignatureVerifier = state.verifier
     verifier.check(await request.body(), x_timestamp, x_signature)
     async with state.database.transaction() as repo:
-        await accept_result(
+        applied = await accept_result(
             repo, body.model_dump(mode="json"), state.clock(), state.config.max_check_runs
         )
+    if applied and state.cache is not None:
+        await state.cache.invalidate(str(body.submission_id), str(body.run_id))
     return Response(status_code=204)
