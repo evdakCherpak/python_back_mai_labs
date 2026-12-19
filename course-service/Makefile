@@ -1,11 +1,13 @@
 RUN := uv run --frozen
 COMPOSE := cd .. && docker compose
+ifeq ($(strip $(wildcard ../.env) $(COMPOSE_ENV_FILES)),)
+ifneq ($(wildcard .env),)
+COMPOSE += --env-file course-service/.env
+endif
+endif
 
-.PHONY: help install init up down ps logs run migrate
+.PHONY: install init up down ps logs run migrate
 .PHONY: lint format type-check unit integration test coverage e2e check ci
-
-help:
-	@awk -F: '/^[a-z-]+:/ {print "make " $$1}' $(MAKEFILE_LIST)
 
 install:
 	uv sync --frozen --group dev
