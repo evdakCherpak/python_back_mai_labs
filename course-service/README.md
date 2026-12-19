@@ -2,7 +2,7 @@
 
 ## Make commands
 
-Run `make help` in `course-service/` or `make -C course-service help` from the repository root.
+Run commands in `course-service/` or use `make -C course-service <target>` from the repository root.
 For local development with Docker Compose v2 and OpenSSL, run the following once to generate local credentials and start the stack.
 
 ```sh
@@ -13,7 +13,7 @@ make ps
 
 Open [Swagger UI](http://127.0.0.1:8000/docs). Use `make logs SERVICE=course-service` to follow the API and `make down` to stop the stack while keeping data. Run `make up` again after code changes.
 
-`make init` creates the root `.env` with a database password and separate HS256 JWT and webhook secrets for local development. It preserves an existing file. If you already supply Compose credentials, skip this step. For a host process, `make migrate` and `make run` use the separate `course-service/.env` and require locally reachable dependencies.
+`make init` creates `course-service/.env` with a database password and separate HS256 JWT and webhook secrets. It preserves an existing file. Local Compose commands, `make migrate` and `make run` share this file. Host processes need locally reachable dependency URLs. The E2E target overrides credentials and the published port for its disposable stack.
 
 With Python 3.13 and uv installed, run `make install`, then choose a check.
 

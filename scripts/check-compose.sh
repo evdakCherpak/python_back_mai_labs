@@ -14,8 +14,13 @@ export COURSE_PORT=0
 export COURSE_JWT_ISSUER=course-labs
 export COURSE_JWT_AUDIENCE=course-service
 
+env_file=course-service/.env
+if [ ! -f "$env_file" ]; then
+    env_file=/dev/null
+fi
+
 compose() {
-    docker compose -p "$project" "$@"
+    docker compose --env-file "$env_file" -p "$project" "$@"
 }
 
 trap 'compose down --volumes --remove-orphans' EXIT

@@ -1,10 +1,5 @@
-RUN := uv run --frozen
-COMPOSE := cd .. && docker compose
-ifeq ($(strip $(wildcard ../.env) $(COMPOSE_ENV_FILES)),)
-ifneq ($(wildcard .env),)
-COMPOSE += --env-file course-service/.env
-endif
-endif
+RUN := uv run --frozen $(if $(wildcard .env),--env-file .env,--no-env-file)
+COMPOSE := docker compose --env-file .env -f ../docker-compose.yml
 
 .PHONY: install init up down ps logs run migrate
 .PHONY: lint format type-check unit integration test coverage e2e check ci
@@ -14,12 +9,12 @@ install:
 
 init:
 	@set -eu; \
-	if [ -e ../.env ]; then \
-		echo "Keeping existing ../.env"; \
+	if [ -e .env ]; then \
+		echo "Keeping existing .env"; \
 		exit 0; \
 	fi; \
 	umask 077; \
-	tmp=$$(mktemp ../.env.XXXXXX); \
+	tmp=$$(mktemp .env.XXXXXX); \
 	trap 'rm -f "$$tmp"' EXIT; \
 	printf 'COURSE_DB_PASSWORD=' > "$$tmp"; \
 	openssl rand -hex 24 >> "$$tmp"; \
@@ -27,8 +22,8 @@ init:
 	openssl rand -hex 32 >> "$$tmp"; \
 	printf 'COURSE_WEBHOOK_KEY=' >> "$$tmp"; \
 	openssl rand -hex 32 >> "$$tmp"; \
-	ln "$$tmp" ../.env; \
-	echo "Created ../.env for local Compose"
+	ln "$$tmp" .env; \
+	echo "Created .env for local Compose"
 
 up:
 	$(COMPOSE) up --build -d --wait --wait-timeout 120
