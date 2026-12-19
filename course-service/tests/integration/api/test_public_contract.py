@@ -25,3 +25,20 @@ def test_missing_token_returns_a_correlated_english_problem():
         assert response.status_code == 401
         assert response.json()["request_id"] == response.headers["X-Request-ID"]
         assert response.json()["message"] == "Valid bearer token required"
+
+
+def test_swagger_groups_every_operation_by_purpose():
+    with TestClient(create_app(Settings(database_url="memory"))) as client:
+        schema = client.get("/openapi.json").json()
+    categories = {tag["name"] for tag in schema["tags"]}
+    used = set()
+    for methods in schema["paths"].values():
+        for operation in methods.values():
+            category, = operation["tags"]
+            used.add(category)
+    assert used == categories == {
+        "Courses", "Enrollments", "Assignments", "Submissions", "Selections",
+        "Reviews", "Artifacts", "Webhooks", "Health",
+    }
+    assert schema["paths"]["/api/v1/courses/{id}/students"]["get"]["tags"] == ["Enrollments"]
+    assert schema["paths"]["/api/v1/assignments/{id}/my-selection"]["put"]["tags"] == ["Selections"]

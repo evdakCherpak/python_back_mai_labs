@@ -4,9 +4,30 @@ info:
   title: Course service
   version: 1.0.0
 
+tags:
+  - name: Courses
+    description: Course management
+  - name: Enrollments
+    description: Course membership
+  - name: Assignments
+    description: Assignment management
+  - name: Submissions
+    description: Student attempts
+  - name: Selections
+    description: Attempt selection and deadline outcomes
+  - name: Reviews
+    description: Automatic feedback and manual grading
+  - name: Artifacts
+    description: Submission artifact links
+  - name: Webhooks
+    description: Incoming check results
+  - name: Health
+    description: Service health
+
 paths:
   /api/v1/courses:
     get:
+      tags: [Courses]
       operationId: listCourse
       parameters:
         - name: limit
@@ -76,6 +97,7 @@ paths:
                 $ref: '#/components/schemas/Error'
 
     post:
+      tags: [Courses]
       operationId: createCourse
       parameters:
         - name: Idempotency-Key
@@ -149,6 +171,7 @@ paths:
 
   /api/v1/courses/{id}:
     get:
+      tags: [Courses]
       operationId: getCourse
       parameters:
         - name: id
@@ -202,6 +225,7 @@ paths:
                 $ref: '#/components/schemas/Error'
 
     patch:
+      tags: [Courses]
       operationId: updateCourse
       parameters:
         - name: id
@@ -261,6 +285,7 @@ paths:
               $ref: '#/components/schemas/CoursePatch'
 
     delete:
+      tags: [Courses]
       operationId: deleteCourse
       parameters:
         - name: id
@@ -310,6 +335,7 @@ paths:
                 $ref: '#/components/schemas/Error'
 
     put:
+      tags: [Courses]
       operationId: replaceCourse
       parameters:
         - name: id
@@ -370,6 +396,7 @@ paths:
 
   /api/v1/assignments:
     get:
+      tags: [Assignments]
       operationId: listAssignment
       parameters:
         - name: limit
@@ -442,6 +469,7 @@ paths:
                 $ref: '#/components/schemas/Error'
 
     post:
+      tags: [Assignments]
       operationId: createAssignment
       parameters:
         - name: Idempotency-Key
@@ -502,6 +530,7 @@ paths:
 
   /api/v1/assignments/{id}:
     get:
+      tags: [Assignments]
       operationId: getAssignment
       parameters:
         - name: id
@@ -555,6 +584,7 @@ paths:
                 $ref: '#/components/schemas/Error'
 
     patch:
+      tags: [Assignments]
       operationId: updateAssignment
       parameters:
         - name: id
@@ -614,6 +644,7 @@ paths:
               $ref: '#/components/schemas/AssignmentPatch'
 
     delete:
+      tags: [Assignments]
       operationId: deleteAssignment
       parameters:
         - name: id
@@ -664,6 +695,7 @@ paths:
 
   /api/v1/submissions:
     get:
+      tags: [Submissions]
       operationId: listSubmission
       parameters:
         - name: limit
@@ -736,6 +768,7 @@ paths:
                 $ref: '#/components/schemas/Error'
 
     post:
+      tags: [Submissions]
       operationId: createSubmission
       parameters:
         - name: Idempotency-Key
@@ -796,6 +829,7 @@ paths:
 
   /api/v1/submissions/{id}:
     get:
+      tags: [Submissions]
       operationId: getSubmission
       parameters:
         - name: id
@@ -850,6 +884,7 @@ paths:
 
   /api/v1/courses/{id}/students:
     get:
+      tags: [Enrollments]
       operationId: listStudents
       parameters:
         - name: id
@@ -905,6 +940,7 @@ paths:
 
   /api/v1/courses/{id}/students/{student_id}:
     post:
+      tags: [Enrollments]
       operationId: enrollStudent
       parameters:
         - name: id
@@ -962,6 +998,7 @@ paths:
                 $ref: '#/components/schemas/Error'
 
     delete:
+      tags: [Enrollments]
       operationId: removeStudent
       parameters:
         - name: id
@@ -1016,6 +1053,7 @@ paths:
 
   /api/v1/assignments/{id}/my-selection:
     put:
+      tags: [Selections]
       operationId: chooseSubmission
       parameters:
         - name: id
@@ -1076,6 +1114,7 @@ paths:
 
   /api/v1/assignments/{id}/students/{student_id}/selection:
     get:
+      tags: [Selections]
       operationId: getSelection
       parameters:
         - name: id
@@ -1134,6 +1173,7 @@ paths:
 
   /api/v1/submissions/{id}/review:
     post:
+      tags: [Reviews]
       operationId: postReview
       parameters:
         - name: id
@@ -1197,6 +1237,7 @@ paths:
               $ref: '#/components/schemas/ReviewInput'
 
     patch:
+      tags: [Reviews]
       operationId: patchReview
       parameters:
         - name: id
@@ -1256,6 +1297,7 @@ paths:
               $ref: '#/components/schemas/ReviewPatch'
 
     get:
+      tags: [Reviews]
       operationId: getReview
       parameters:
         - name: id
@@ -1312,6 +1354,7 @@ paths:
 
   /api/v1/submissions/{id}/artifacts:
     get:
+      tags: [Artifacts]
       operationId: getArtifacts
       parameters:
         - name: id
@@ -1380,6 +1423,7 @@ paths:
 
   /api/v1/webhooks/checks:
     post:
+      tags: [Webhooks]
       operationId: checkResult
       parameters:
         - name: X-Signature

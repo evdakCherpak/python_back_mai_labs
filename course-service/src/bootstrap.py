@@ -70,7 +70,7 @@ def create_app(
     for router in (catalog.router, submissions.router, webhook.router):
         app.include_router(router)
 
-    @app.get("/service", tags=["service"])
+    @app.get("/service", tags=["Health"])
     def service_info() -> ServiceInfo:
         return ServiceInfo()
 
