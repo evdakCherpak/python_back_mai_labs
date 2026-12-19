@@ -6,6 +6,16 @@ from src.application.records import record
 from src.domain.policies import local_day, outcome
 
 
+async def _finalize(
+    repo: Repository, identity: dict, attempts: list[dict], selected: str | None, now: datetime
+) -> tuple[dict, bool]:
+    result = outcome(attempts, selected, closed=True)
+    if result["status"] == "PENDING":
+        return result, False
+    await repo.save("outcomes", record({**identity, **result}, now))
+    return result, True
+
+
 async def resolve(repo: Repository, assignment: dict, student_id: str, now: datetime) -> dict:
     filters = {"assignment_id": assignment["id"], "student_id": student_id}
     final = await repo.find("outcomes", **filters)
@@ -14,15 +24,17 @@ async def resolve(repo: Repository, assignment: dict, student_id: str, now: date
     closed = local_day(now) > assignment["date_end"]
     choices = await repo.find("selections", **filters)
     attempts = await repo.find("submissions", **filters)
-    result = outcome(attempts, choices[0]["submission_id"] if choices else None, closed)
-    if closed and result["status"] != "PENDING":
-        await repo.save("outcomes", record({**filters, **result}, now))
+    selected = choices[0]["submission_id"] if choices else None
+    if not closed:
+        return outcome(attempts, selected, closed=False)
+    result, _ = await _finalize(repo, filters, attempts, selected, now)
     return result
 
 
 async def finalize_due(database: UnitOfWork, now: datetime) -> int:
     async with database.transaction() as repo:
-        due = [a for a in await repo.find("assignments") if a["date_end"] < local_day(now)]
+        today = local_day(now)
+        due = [a for a in await repo.find("assignments") if a["date_end"] < today]
         if not due:
             return 0
         enrolled = defaultdict(list)
@@ -42,11 +54,12 @@ async def finalize_due(database: UnitOfWork, now: datetime) -> int:
                 key = (assignment["id"], student)
                 if key in existing:
                     continue
-                result = outcome(attempts[key], choices.get(key), True)
-                if result["status"] != "PENDING":
-                    await repo.save(
-                        "outcomes",
-                        record({**result, "assignment_id": key[0], "student_id": student}, now),
-                    )
-                    finalized += 1
+                _, saved = await _finalize(
+                    repo,
+                    {"assignment_id": assignment["id"], "student_id": student},
+                    attempts[key],
+                    choices.get(key),
+                    now,
+                )
+                finalized += saved
         return finalized

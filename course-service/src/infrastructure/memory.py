@@ -10,13 +10,13 @@ class MemoryRepository:
 
     async def find(self, table, **filters):
         return [
-            row.copy()
+            deepcopy(row)
             for row in self.tables[table].values()
             if all(row.get(key) == value for key, value in filters.items())
         ]
 
     async def save(self, table, row):
-        self.tables[table][row["id"]] = row.copy()
+        self.tables[table][row["id"]] = deepcopy(row)
 
     async def delete(self, table, id):
         self.tables[table].pop(id, None)
