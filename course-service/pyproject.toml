@@ -1,13 +1,88 @@
 [project]
-name = "python-back-labs-mai"
+name = "course-service"
 version = "0.1.0"
-description = "Add your description here"
+description = "Course administration and submission review"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "fastapi==0.141.1",
+    "uvicorn==0.53.0",
+    "pydantic==2.13.5",
+    "pydantic-settings==2.15.0",
+    "PyYAML==6.0.3",
+    "SQLAlchemy[asyncio]==2.0.54",
+    "alembic==1.20.0",
+    "psycopg[binary]>=3.3",
+    "httpx==0.28.1",
+    "PyJWT[crypto]>=2.10",
+    "taskiq>=0.13.0",
+    "taskiq-redis>=1.2.4",
+    "redis>=8.2.1",
+]
 
 [dependency-groups]
-dev = [
-    "pre-commit>=4.6.2",
-    "pytest>=9.1.1",
+test = [
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+    "pytest-cov==7.1.0",
+    "httpx2==2.13.0",
+    "locust==2.46.5",
+    "aiosqlite==0.22.1",
+    "testcontainers[postgres,redis]>=4.15.0",
 ]
+
+lint = [
+    "pylint==4.0.8",
+    "mypy==2.3.1",
+    "ruff==0.16.8",
+    "black==26.5.1",
+    "radon==6.0.1",
+    "isort==9.0.1",
+    "types-pyyaml>=6.0.12.20261217",
+]
+
+dev = [
+    { include-group = "test" },
+    { include-group = "lint" },
+    "pre-commit>=4.6.2",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+testpaths = ["tests/unit", "tests/integration"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.13"
+check_untyped_defs = true
+
+[tool.pylint.main]
+py-version = "3.13"
+
+[tool.pylint.messages_control]
+disable = ["missing-module-docstring", "missing-class-docstring", "missing-function-docstring"]
+
+[tool.radon]
+exclude = "tests/*"
+
+[tool.pylint.design]
+min-public-methods = 0
+
+[tool.pylint.variables]
+allowed-redefined-builtins = ["id"]
+
+[tool.pylint.format]
+max-line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]

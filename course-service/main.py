@@ -1,6 +1,4 @@
-def main():
-    print("Hello from python-back-labs-mai!")
-
+import uvicorn
 
 if __name__ == "__main__":
-    main()
+    uvicorn.run("src.main:app", log_config="log-config.yaml")
