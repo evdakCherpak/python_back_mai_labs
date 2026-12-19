@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1483" viewBox="0 0 1500 1483" role="img" aria-labelledby="title"><title id="title">Course Service — PostgreSQL database schema</title><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#39716e"/></marker></defs><rect width="1500" height="1483" fill="#f6f7f4"/>
+<text x="42" y="55" font-family="Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#243a40">Course Service</text>
+<text x="42" y="88" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#243a40">PostgreSQL  /  Alembic 0002</text>
+<text x="42" y="132" font-family="Helvetica,Arial,sans-serif" font-size="23" font-weight="700" fill="#243a40">Связи таблиц</text>
+<text x="42" y="159" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#243a40">Стрелка ведёт от родительской таблицы к таблице с внешним ключом. Точные поля указаны в карточках.</text>
+<path d="M240 269 H400" fill="none" stroke="#39716e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M240 263 H283 V197 H400" fill="none" stroke="#39716e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M580 269 H754" fill="none" stroke="#39716e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M580 260 H635 V186 H1110" fill="none" stroke="#39716e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M934 258 H978 V204 H1110" fill="none" stroke="#39716e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M934 265 H1025 V245 H1110" fill="none" stroke="#39716e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M934 273 H1025 V294 H1110" fill="none" stroke="#39716e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M934 279 H978 V339 H1110" fill="none" stroke="#39716e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M580 277 H636 V355 H1110" fill="none" stroke="#39716e" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="60" y="252" width="180" height="34" rx="8" fill="#164c4a"/>
+<text x="75" y="275" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="white">courses</text>
+<rect x="400" y="252" width="180" height="34" rx="8" fill="#164c4a"/>
+<text x="415" y="275" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="white">assignments</text>
+<rect x="400" y="180" width="180" height="34" rx="8" fill="#164c4a"/>
+<text x="415" y="203" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="white">enrollments</text>
+<rect x="754" y="252" width="180" height="34" rx="8" fill="#164c4a"/>
+<text x="769" y="275" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="white">submissions</text>
+<rect x="1110" y="180" width="180" height="34" rx="8" fill="#164c4a"/>
+<text x="1125" y="203" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="white">selections</text>
+<rect x="1110" y="228" width="180" height="34" rx="8" fill="#164c4a"/>
+<text x="1125" y="251" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="white">runs</text>
+<rect x="1110" y="277" width="180" height="34" rx="8" fill="#164c4a"/>
+<text x="1125" y="300" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="white">reviews</text>
+<rect x="1110" y="329" width="180" height="34" rx="8" fill="#164c4a"/>
+<text x="1125" y="352" font-family="Menlo,Consolas,monospace" font-size="17" font-weight="600" fill="white">outcomes</text>
+<text x="42" y="415" font-family="Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#243a40">Таблицы и ограничения</text>
+<text x="42" y="445" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#243a40">PK — первичный ключ     FK → таблица.id — внешний ключ     ? — допускает NULL     UQ — уникальная комбинация</text>
+<text x="42" y="474" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#243a40">teacher_id и student_id хранят внешние UUID. Поле submissions.run_id связывается с запуском на уровне приложения.</text>
+<rect x="42" y="504" width="457" height="215" rx="9" fill="white" stroke="#baccca"/>
+<text x="57" y="532" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#155550">courses</text>
+<text x="57" y="559" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">id</text>
+<text x="207" y="559" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="342" y="559" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">PK</text>
+<text x="57" y="582" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">title</text>
+<text x="207" y="582" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar(255)</text>
+<text x="57" y="605" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">description</text>
+<text x="207" y="605" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar(4096)</text>
+<text x="57" y="628" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">teacher_id</text>
+<text x="207" y="628" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="57" y="651" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">status</text>
+<text x="207" y="651" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="57" y="674" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">created_at</text>
+<text x="207" y="674" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="57" y="697" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">updated_at</text>
+<text x="207" y="697" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<rect x="42" y="734" width="457" height="191" rx="9" fill="white" stroke="#baccca"/>
+<text x="57" y="762" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#155550">enrollments</text>
+<text x="57" y="789" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">id</text>
+<text x="207" y="789" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="342" y="789" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">PK</text>
+<text x="57" y="812" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">course_id</text>
+<text x="207" y="812" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="342" y="812" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">FK → courses.id</text>
+<text x="57" y="835" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">student_id</text>
+<text x="207" y="835" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="57" y="858" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">created_at</text>
+<text x="207" y="858" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="57" y="881" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">updated_at</text>
+<text x="207" y="881" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="57" y="903" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#6b4b28">UQ  course_id, student_id</text>
+<rect x="42" y="940" width="457" height="328" rx="9" fill="white" stroke="#baccca"/>
+<text x="57" y="968" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#155550">assignments</text>
+<text x="57" y="995" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">id</text>
+<text x="207" y="995" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="342" y="995" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">PK</text>
+<text x="57" y="1018" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">course_id</text>
+<text x="207" y="1018" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="342" y="1018" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">FK → courses.id</text>
+<text x="57" y="1041" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">title</text>
+<text x="207" y="1041" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="57" y="1064" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">description</text>
+<text x="207" y="1064" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="57" y="1087" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">materials_url</text>
+<text x="207" y="1087" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="57" y="1110" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">attempts_limit</text>
+<text x="207" y="1110" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">integer</text>
+<text x="57" y="1133" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">date_start</text>
+<text x="207" y="1133" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">date</text>
+<text x="57" y="1156" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">date_end</text>
+<text x="207" y="1156" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">date</text>
+<text x="57" y="1179" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">created_at</text>
+<text x="207" y="1179" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="57" y="1202" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">updated_at</text>
+<text x="207" y="1202" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="57" y="1224" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#6b4b28">CHECK  attempts_limit BETWEEN 3 AND 10</text>
+<text x="57" y="1246" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#6b4b28">CHECK  date_end &gt;= date_start</text>
+<rect x="520" y="504" width="457" height="329" rx="9" fill="white" stroke="#baccca"/>
+<text x="535" y="532" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#155550">submissions</text>
+<text x="535" y="559" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">id</text>
+<text x="685" y="559" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="820" y="559" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">PK</text>
+<text x="535" y="582" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">assignment_id</text>
+<text x="685" y="582" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="820" y="582" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">FK → assignments.id</text>
+<text x="535" y="605" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">student_id</text>
+<text x="685" y="605" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="535" y="628" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">repository_url</text>
+<text x="685" y="628" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="535" y="651" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">revision</text>
+<text x="685" y="651" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar(40)</text>
+<text x="535" y="674" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">number</text>
+<text x="685" y="674" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">integer</text>
+<text x="535" y="697" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">run_id</text>
+<text x="685" y="697" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="535" y="720" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">status</text>
+<text x="685" y="720" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="535" y="743" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">mark</text>
+<text x="685" y="743" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">float ?</text>
+<text x="535" y="766" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">created_at</text>
+<text x="685" y="766" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="535" y="789" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">updated_at</text>
+<text x="685" y="789" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="535" y="811" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#6b4b28">UQ  assignment_id, student_id, number</text>
+<rect x="520" y="848" width="457" height="215" rx="9" fill="white" stroke="#baccca"/>
+<text x="535" y="876" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#155550">runs</text>
+<text x="535" y="903" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">id</text>
+<text x="685" y="903" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="820" y="903" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">PK</text>
+<text x="535" y="926" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">submission_id</text>
+<text x="685" y="926" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="820" y="926" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">FK → submissions.id</text>
+<text x="535" y="949" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">artifact_urls</text>
+<text x="685" y="949" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">jsonb ?</text>
+<text x="535" y="972" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">sequence</text>
+<text x="685" y="972" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">integer</text>
+<text x="535" y="995" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">status</text>
+<text x="685" y="995" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="535" y="1018" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">created_at</text>
+<text x="685" y="1018" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="535" y="1041" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">updated_at</text>
+<text x="685" y="1041" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<rect x="520" y="1078" width="457" height="282" rx="9" fill="white" stroke="#baccca"/>
+<text x="535" y="1106" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#155550">reviews</text>
+<text x="535" y="1133" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">id</text>
+<text x="685" y="1133" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="820" y="1133" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">PK</text>
+<text x="535" y="1156" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">submission_id</text>
+<text x="685" y="1156" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="820" y="1156" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">FK → submissions.id</text>
+<text x="535" y="1179" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">type</text>
+<text x="685" y="1179" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="535" y="1202" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">mark</text>
+<text x="685" y="1202" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">float</text>
+<text x="535" y="1225" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">feedback</text>
+<text x="685" y="1225" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="535" y="1248" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">status</text>
+<text x="685" y="1248" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="535" y="1271" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">created_at</text>
+<text x="685" y="1271" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="535" y="1294" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">updated_at</text>
+<text x="685" y="1294" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="535" y="1316" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#6b4b28">CHECK  mark BETWEEN 0 AND 100</text>
+<text x="535" y="1338" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#6b4b28">UQ  submission_id, type</text>
+<rect x="998" y="504" width="457" height="214" rx="9" fill="white" stroke="#baccca"/>
+<text x="1013" y="532" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#155550">selections</text>
+<text x="1013" y="559" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">id</text>
+<text x="1163" y="559" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="1298" y="559" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">PK</text>
+<text x="1013" y="582" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">assignment_id</text>
+<text x="1163" y="582" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="1298" y="582" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">FK → assignments.id</text>
+<text x="1013" y="605" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">student_id</text>
+<text x="1163" y="605" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="1013" y="628" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">submission_id</text>
+<text x="1163" y="628" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="1298" y="628" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">FK → submissions.id</text>
+<text x="1013" y="651" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">created_at</text>
+<text x="1163" y="651" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="1013" y="674" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">updated_at</text>
+<text x="1163" y="674" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="1013" y="696" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#6b4b28">UQ  assignment_id, student_id</text>
+<rect x="998" y="733" width="457" height="237" rx="9" fill="white" stroke="#baccca"/>
+<text x="1013" y="761" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#155550">outcomes</text>
+<text x="1013" y="788" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">id</text>
+<text x="1163" y="788" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="1298" y="788" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">PK</text>
+<text x="1013" y="811" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">assignment_id</text>
+<text x="1163" y="811" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="1298" y="811" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">FK → assignments.id</text>
+<text x="1013" y="834" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">student_id</text>
+<text x="1163" y="834" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="1013" y="857" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">status</text>
+<text x="1163" y="857" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="1013" y="880" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">submission_id</text>
+<text x="1163" y="880" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid ?</text>
+<text x="1298" y="880" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">FK → submissions.id</text>
+<text x="1013" y="903" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">created_at</text>
+<text x="1163" y="903" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="1013" y="926" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">updated_at</text>
+<text x="1163" y="926" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="1013" y="948" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#6b4b28">UQ  assignment_id, student_id</text>
+<rect x="998" y="985" width="457" height="192" rx="9" fill="white" stroke="#baccca"/>
+<text x="1013" y="1013" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#155550">outbox</text>
+<text x="1013" y="1040" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">id</text>
+<text x="1163" y="1040" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="1298" y="1040" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">PK</text>
+<text x="1013" y="1063" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">topic</text>
+<text x="1163" y="1063" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="1013" y="1086" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">payload</text>
+<text x="1163" y="1086" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">jsonb</text>
+<text x="1013" y="1109" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">sent</text>
+<text x="1163" y="1109" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">boolean</text>
+<text x="1013" y="1132" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">created_at</text>
+<text x="1163" y="1132" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<text x="1013" y="1155" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">updated_at</text>
+<text x="1163" y="1155" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">timestamptz</text>
+<rect x="998" y="1192" width="457" height="100" rx="9" fill="white" stroke="#baccca"/>
+<text x="1013" y="1220" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#155550">inbox</text>
+<text x="1013" y="1247" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">id</text>
+<text x="1163" y="1247" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">uuid</text>
+<text x="1298" y="1247" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">PK</text>
+<text x="1013" y="1270" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">payload</text>
+<text x="1163" y="1270" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">jsonb</text>
+<rect x="998" y="1307" width="457" height="146" rx="9" fill="white" stroke="#baccca"/>
+<text x="1013" y="1335" font-family="Menlo,Consolas,monospace" font-size="21" font-weight="700" fill="#155550">requests</text>
+<text x="1013" y="1362" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">id</text>
+<text x="1163" y="1362" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="1298" y="1362" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#11675d">PK</text>
+<text x="1013" y="1385" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">operation</text>
+<text x="1163" y="1385" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">varchar</text>
+<text x="1013" y="1408" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">payload</text>
+<text x="1163" y="1408" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">jsonb</text>
+<text x="1013" y="1431" font-family="Menlo,Consolas,monospace" font-size="15" font-weight="400" fill="#243a40">response</text>
+<text x="1163" y="1431" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#243a40">jsonb ?</text>
+</svg>
