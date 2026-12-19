@@ -1,4 +1,3 @@
-import os
 from datetime import UTC, datetime
 from uuid import uuid4
 
@@ -11,10 +10,8 @@ from src.infrastructure.postgres.database import PostgresDatabase
 
 
 @pytest.fixture
-async def database():
-    url = os.getenv("COURSE_TEST_DATABASE_URL")
-    if not url:
-        pytest.skip("Set COURSE_TEST_DATABASE_URL to a migrated PostgreSQL test database")
+async def database(database_url):
+    url = database_url
     db = PostgresDatabase(url)
     yield db
     await db.close()

@@ -21,7 +21,15 @@ dependencies = [
 ]
 
 [dependency-groups]
-test = ["pytest==9.1.1", "pytest-asyncio==1.4.0", "pytest-cov==7.1.0", "httpx2==2.13.0", "locust==2.46.5", "aiosqlite==0.22.1"]
+test = [
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+    "pytest-cov==7.1.0",
+    "httpx2==2.13.0",
+    "locust==2.46.5",
+    "aiosqlite==0.22.1",
+    "testcontainers[postgres,redis]>=4.15.0",
+]
 lint = [
     "pylint==4.0.8",
     "mypy==2.3.1",
@@ -36,7 +44,7 @@ dev = [{include-group = "test"}, {include-group = "lint"}, "pre-commit>=4.6.2"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 pythonpath = ["."]
-testpaths = ["tests"]
+testpaths = ["tests/unit", "tests/integration"]
 
 [tool.ruff]
 line-length = 100
@@ -72,6 +80,3 @@ max-line-length = 110
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "B"]
-
-[tool.ruff.lint.per-file-ignores]
-"tests/test_checks.py" = ["F401", "F811"]

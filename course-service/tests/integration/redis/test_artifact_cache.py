@@ -1,4 +1,3 @@
-import os
 import time
 from datetime import UTC, datetime
 from statistics import median
@@ -7,39 +6,17 @@ from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-from taskiq import InMemoryBroker
 
 from src.bootstrap import create_app
 from src.config import Settings
-from src.infrastructure.deadline_tasks import register_deadlines
-from src.infrastructure.memory import MemoryDatabase
-from tests.test_workflow import SECRET, event, request, setup_course, submit
-
-
-async def test_taskiq_redelivery_without_external_services():
-    db = MemoryDatabase()
-    async with db.transaction() as repo:
-        await repo.save("assignments", {"id": "a", "course_id": "c", "date_end": "2020-01-01"})
-        await repo.save("enrollments", {"id": "e", "course_id": "c", "student_id": "s"})
-    broker = InMemoryBroker()
-    task = register_deadlines(broker, db, Settings())
-    await broker.startup()
-    try:
-        for expected in [1, 0]:
-            result = await (await task.kiq()).wait_result(timeout=5)
-            assert result.return_value == expected
-    finally:
-        await broker.shutdown()
+from tests.support.workflow import SECRET, event, request, setup_course, submit
 
 
 @pytest.fixture
-def redis_settings():
-    url = os.getenv("COURSE_TEST_REDIS_URL")
-    if not url:
-        pytest.skip("Set COURSE_TEST_REDIS_URL to run Redis integration tests")
+def redis_settings(redis_url):
     return Settings(
         database_url="memory",
-        redis_url=url,
+        redis_url=redis_url,
         redis_prefix=f"lab07:{uuid4()}",
         jwt_algorithm="HS256",
         jwt_key=SECRET,

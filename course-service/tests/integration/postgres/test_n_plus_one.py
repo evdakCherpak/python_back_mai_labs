@@ -1,8 +1,6 @@
-import os
 from datetime import UTC, datetime
 from uuid import uuid4
 
-import pytest
 from sqlalchemy import event, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import selectinload
@@ -10,10 +8,8 @@ from sqlalchemy.orm import selectinload
 from src.infrastructure.postgres.models import Assignment, Course
 
 
-async def test_three_courses_load_assignments_in_two_queries():
-    url = os.getenv("COURSE_TEST_DATABASE_URL")
-    if not url:
-        pytest.skip("Set COURSE_TEST_DATABASE_URL to run the query count experiment")
+async def test_three_courses_load_assignments_in_two_queries(database_url):
+    url = database_url
     engine = create_async_engine(url)
     sessions = async_sessionmaker(engine)
     statements = []

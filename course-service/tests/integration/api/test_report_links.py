@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from src.bootstrap import create_app
 from src.config import Settings
-from tests.test_workflow import SECRET, event, request, setup_course, submit
+from tests.support.workflow import SECRET, event, request, setup_course, submit
 
 
 def test_signed_completion_exposes_report_links_to_the_owner():

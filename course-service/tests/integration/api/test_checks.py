@@ -1,6 +1,6 @@
 import uuid
 
-from tests.test_workflow import complete, event, request, scenario, setup_course, submit
+from tests.support.workflow import complete, event, request, setup_course, submit
 
 
 def test_retried_check_keeps_revision_and_attempt(scenario):

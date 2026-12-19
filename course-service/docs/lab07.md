@@ -44,9 +44,9 @@ Cache successful nonempty lists of stable URLs for 60 seconds. URLs containing q
 
 ## Verification
 
-Run the unit-level Taskiq test without network services with `uv run pytest tests/test_lab07.py -k redelivery`. To run the full integration suite, set COURSE_TEST_DATABASE_URL to a disposable migrated PostgreSQL database and COURSE_TEST_REDIS_URL to a disposable Redis database. Run `uv run pytest`. The process tests start a worker and scheduler and exercise both successful finalization and a failed database connection through the complete retry cycle.
+Run the unit-level Taskiq test without network services with `uv run pytest tests/unit/test_task_redelivery.py`. Run `uv run pytest tests/integration` for the Testcontainers suite. To reuse disposable services, set COURSE_TEST_DATABASE_URL and COURSE_TEST_REDIS_URL. The process tests start a worker and scheduler and exercise both successful finalization and a failed database connection through the complete retry cycle.
 
-Run `uv run pytest -qs tests/test_lab07.py -k compare_cache_modes` to repeat the measurement. The test makes ten sequential authorized requests for one submission against real Redis, with a deterministic 10 ms simulated artifact-storage delay. First-request latency includes the cold lookup. Subsequent latency is the median of requests 2 through 10. One local run gave:
+Run `uv run pytest -qs tests/integration/redis/test_artifact_cache.py -k compare_cache_modes` to repeat the measurement. The test makes ten sequential authorized requests for one submission against real Redis, with a deterministic 10 ms simulated artifact-storage delay. First-request latency includes the cold lookup. Subsequent latency is the median of requests 2 through 10. One local run gave:
 
 | Cache | External reads | First request | Median subsequent request |
 |---|---:|---:|---:|

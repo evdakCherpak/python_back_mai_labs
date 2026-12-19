@@ -38,11 +38,8 @@ def process(args, env, log):
 
 
 @pytest.mark.parametrize("unavailable", [False, True])
-async def test_scheduler_and_worker(unavailable, tmp_path):
-    redis_url = os.getenv("COURSE_TEST_REDIS_URL")
-    url = os.getenv("COURSE_TEST_DATABASE_URL")
-    if not redis_url or not url:
-        pytest.skip("Set both test database and Redis URLs for the Taskiq process test")
+async def test_scheduler_and_worker(unavailable, tmp_path, database_url, redis_url):
+    url = database_url
     prefix = f"course-{uuid4()}"
     worker_url = (
         make_url(url).set(database="missing_" + uuid4().hex).render_as_string(hide_password=False)
