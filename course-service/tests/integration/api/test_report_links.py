@@ -12,6 +12,7 @@ def test_signed_completion_exposes_report_links_to_the_owner():
     config = Settings(
         _env_file=None,
         database_url="memory",
+        redis_url=None,
         jwt_algorithm="HS256",
         jwt_key=SECRET,
         webhook_key=SECRET,

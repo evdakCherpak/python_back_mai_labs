@@ -15,7 +15,9 @@ def test_keycloak_realm_roles_use_the_configured_public_key():
     public = private.public_key().public_bytes(
         serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo
     )
-    config = Settings(_env_file=None, database_url="memory", jwt_key=public.decode())
+    config = Settings(
+        _env_file=None, database_url="memory", jwt_algorithm="RS256", jwt_key=public.decode()
+    )
     claims = {
         "sub": str(uuid4()),
         "realm_access": {"roles": ["student"]},
