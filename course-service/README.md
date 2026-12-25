@@ -1,9 +1,12 @@
-# Course service
+# Course Service
 
-## Make commands
+Сервис хранит курсы, задания и попытки студентов. По каждой попытке можно посмотреть результаты автоматической проверки и отзыв преподавателя.
 
-Run commands in `course-service/` or use `make -C course-service <target>` from the repository root.
-For local development with Docker Compose v2 and OpenSSL, run the following once to generate local credentials and start the stack.
+[Как работает сервис](../docs/course/course.md) · [Схема БД](../docs/course/schema.md) · [OpenAPI](openapi.yaml)
+
+## Запуск в Docker
+
+Все команды ниже выполняются из `course-service/`. Нужны Docker с Compose v2, Make и OpenSSL.
 
 ```sh
 make init
@@ -11,36 +14,22 @@ make up
 make ps
 ```
 
-Open [Swagger UI](http://127.0.0.1:8000/docs). Use `make logs SERVICE=course-service` to follow the API and `make down` to stop the stack while keeping data. Run `make up` again after code changes.
+При первом запуске `make init` создаёт `.env` с паролем PostgreSQL и отдельными ключами для JWT и вебхуков. Если файл уже есть, команда его сохранит. При запуске через `make up` миграции применяются автоматически.
 
-`make init` creates `course-service/.env` with a database password and separate HS256 JWT and webhook secrets. It preserves an existing file. Local Compose commands, `make migrate` and `make run` share this file. Host processes need locally reachable dependency URLs. The E2E target overrides credentials and the published port for its disposable stack.
+В [Swagger UI](http://127.0.0.1:8000/docs) нажмите **Authorize** и вставьте JWT без префикса `Bearer`. Сервис проверяет токены, но сам их не выдаёт. Для локальной конфигурации из `make init` нужен токен HS256, подписанный ключом `COURSE_JWT_KEY`.
 
-With Python 3.13 and uv installed, run `make install`, then choose a check.
+Логи API можно посмотреть через `make logs SERVICE=course-service`. После правок кода снова выполните `make up`. Для остановки используйте `make down`.
 
-| Command | Scope |
-|---|---|
-| `make unit PYTEST_ARGS="-q -k deadline"` | Filter unit tests without Docker |
-| `make test` | Unit and integration suites, using Docker for Testcontainers |
-| `make lint`, `make type-check` | Static checks |
-| `make format` | Apply isort and Black to `src/` |
-| `make check` | Static checks and both suites with the 75% coverage gate |
-| `make ci` | Full checks plus an isolated Compose E2E run |
+## Разработка
 
-## Service overview
+Для работы с кодом установите Python 3.13 и uv, затем выполните `make install`.
 
-See the [project setup](../README.md), [business rules and HTTP operations](docs/contract.md), [integration policies](docs/integrations.md), [database schema](docs/schema.svg) and [OpenAPI document](openapi.yaml).
+| Команда | Что делает |
+| --- | --- |
+| `make unit` | Запускает модульные тесты без Docker |
+| `make integration` | Проверяет API и интеграции с PostgreSQL и Redis через Testcontainers |
+| `make e2e` | Поднимает отдельное окружение в Compose и проверяет полный сценарий сдачи |
+| `make check` | Проверяет стиль, типы и покрытие тестами (минимум 75%) |
+| `make ci` | Выполняет `make check` и `make e2e` |
 
-FastAPI loads the checked-in OpenAPI contract and verifies that its path and method inventory matches the registered endpoints. The application entry point is `src.main:app`. Application wiring lives in `src/bootstrap.py`, HTTP routes in `src/web/routers/` and settings in `src/config.py`.
-
-Set COURSE_JWT_KEY to the trusted verification key and COURSE_WEBHOOK_KEY to a separate signing secret before using authenticated operations. In local development HS256 can use a dedicated random key of at least 32 bytes. Set COURSE_JWT_ALGORITHM explicitly in that case. The service starts with both keys empty and rejects authenticated operations until configured.
-
-For the Redis cache, request limits, distributed deadline worker and benchmark see [lab07](docs/lab07.md).
-
-## Where to change a model
-
-| Change | Starting point |
-|---|---|
-| HTTP request validation or response fields | [Pydantic schemas](src/web/schemas.py) and the [OpenAPI contract](openapi.yaml) |
-| Stored columns, keys or relationships | [SQLAlchemy models](src/infrastructure/postgres/models.py) and [database migrations](migrations/versions/) |
-| An application's storage, delivery or integration dependency | [Application port protocols](src/application/ports.py) |
-| Attempt selection and deadline outcomes | [Domain policies](src/domain/policies.py) and the [business contract](docs/contract.md) |
+Точка входа — [src/main.py](src/main.py). В [bootstrap.py](src/bootstrap.py) приложение подключает хранилище, кэш и маршруты. При изменении API стоит сверить [схемы запросов и ответов](src/web/schemas.py) с [openapi.yaml](openapi.yaml).
